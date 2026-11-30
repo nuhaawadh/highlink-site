@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتيّب خطة الـ30 يوم · هاي لينك</title>
+<meta name="description" content="كتيّب «خطة الـ30 يوم»: تتعلم Claude في 30 يوم، مهمة وحدة كل يوم بربع ساعة. البرومبت، السكيلز، الكونكتر، والإيفال. 99 ريال.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2c2b">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="كتيّب خطة الـ30 يوم">
+<meta property="og:description" content="من «اسأل Claude» إلى فريق كامل يشتغل معك. مهمة وحدة كل يوم، ربع ساعة.">
+<meta property="og:image" content="https://highlink.tech/plan/cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+/* ============ الإعدادات ============ */
+var CONFIG = {
+  N8N: 'https://n8n-38e4.srv1957870.hstgr.cloud/webhook',
+  PRICE: 99,
+  META_PIXEL_ID: '3008480072833328',
+  // مفتاح ميسّر العام. بعد التفعيل: حطي هنا المفتاح الحي pk_live_...
+  MOYASAR_PK: 'pk_test_mwg6m7FZstchE93F5GJLdZrfZDtdWUBULCUJ774A',
+  // true = الدفع مفتوح. false = الزر يعرض «قريبًا» لين تتفعّل البوابة.
+  OPEN: false
+};
+/* =================================== */
+</script>
+<script>
+if (CONFIG.META_PIXEL_ID) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', CONFIG.META_PIXEL_ID);
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'plan-30', value: CONFIG.PRICE, currency: 'SAR' });
+}
+</script>
+
+<style>
+:root{--paper:#ffffff;--paper-2:#f4f4f4;--ink:#0a0a0a;--ink-2:#4a4a4a;--ink-3:#767676;--line:#d4d4d4;--lime:#d0f94a;--on-lime:#0a0a0a;--grad-teal:#4ea5a3;--grad-mint:#6eda8e;--grad-lime:#d8f869;--error:#c81e1e;--hero:#0f2c2b;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.grad{background:linear-gradient(90deg,var(--grad-teal),var(--grad-mint),var(--grad-lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:inherit;font-size:18px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;border-radius:0;width:100%}
+.btn.lime-bg{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.btn:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:default}
+.wrap{max-width:1120px;margin:0 auto}
+.narrow{max-width:720px;margin:0 auto}
+section{padding:64px 24px}
+#landing>section:nth-of-type(even){background:var(--paper-2)}
+.center{text-align:center}
+.stack{display:flex;flex-direction:column;gap:32px}
+.h2{font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.25}
+.eyebrow{font-size:13px;font-weight:500;color:var(--ink-3)}
+header{position:relative;overflow:hidden;background:var(--hero);color:#fff;padding:24px 24px 64px}
+header .plane{position:absolute;inset:0;pointer-events:none}
+header .p1{background:#1d4634;clip-path:polygon(0 0,30% 0,82% 100%,0 100%)}
+header .p2{background:#2f5f3a;clip-path:polygon(0 30%,0 100%,38% 100%)}
+header .p3{background:#0b2424;clip-path:polygon(34% 0,46% 0,96% 100%,84% 100%)}
+header .wrap{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.brand img{width:132px}
+.pill{font-size:13px;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.5);padding:6px 12px}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h1{font-size:clamp(38px,6vw,56px);font-weight:700;line-height:1.15}
+.sub{font-size:19px;line-height:1.75;color:#dfe9e2;max-width:560px}
+.facts{display:flex;flex-wrap:wrap;gap:12px}
+.fact{flex:1 1 140px;border:1px solid rgba(255,255,255,.28);background:rgba(15,44,43,.6);padding:12px 16px}
+.fact small{display:block;font-size:13px;font-weight:500;color:#c4d2c8}
+.fact b{font-size:18px;font-weight:700}
+.cover{width:220px;border:1px solid rgba(255,255,255,.25)}
+form,#paybox{flex:1 1 380px;min-width:0;background:var(--paper);color:var(--ink);padding:24px;display:flex;flex-direction:column;gap:16px}
+#paybox{display:none}
+.buy-head{display:flex;gap:16px;align-items:center}
+.buy-head img{width:72px;border:1px solid var(--line)}
+.buy-head b{font-size:20px;line-height:1.4}
+.buy-head small{display:block;font-size:14px;color:var(--ink-2)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .now{font-size:52px;font-weight:800;line-height:1}
+.price .cur{font-size:18px;font-weight:700}
+.price .per{font-size:15px;color:var(--ink-2);width:100%}
+.field{display:flex;flex-direction:column;gap:8px}
+label{font-size:15px;font-weight:500}
+input[type=text],input[type=email],input[type=tel]{height:52px;border:1px solid var(--line);border-radius:2px;padding:0 12px;font-family:inherit;font-size:17px;width:100%;background:var(--paper);color:var(--ink)}
+input:focus{outline:none;border-color:var(--ink)}
+.ltr{direction:ltr;text-align:right}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.consent input{width:20px;height:20px;margin:4px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+.note{font-size:13px;font-weight:500;color:var(--ink-3);text-align:center}
+.error{font-size:15px;color:var(--error)}
+.pay{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pay span{font-size:12px;font-weight:700;border:1px solid var(--line);padding:2px 8px;color:var(--ink-2)}
+#paybox .sum{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:15px}
+#paybox .sum b{font-size:24px}
+#paybox .back{background:none;border:0;color:var(--ink-2);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.week{border:1px solid var(--line);background:var(--paper);padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.week .d{font-family:var(--mono);font-size:14px;color:var(--ink-3)}
+.week h3{font-size:22px;font-weight:700;line-height:1.35}
+.week p{font-size:15px;line-height:1.7;color:var(--ink-2)}
+.week .out{margin-top:6px;font-size:14px;font-weight:500;color:var(--ink)}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pages figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.pages img{border:1px solid var(--line)}
+.pages figcaption{font-size:14px;color:var(--ink-2)}
+.story{border-right:0;background:var(--paper);border:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;gap:14px;font-size:18px;line-height:1.9}
+.story q{font-size:22px;font-weight:700;quotes:"«" "»"}
+.story small{font-size:14px;color:var(--ink-2)}
+.checks{list-style:none;margin:0;padding:0 24px;border:1px solid var(--line);background:var(--paper);width:100%}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;padding:16px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks svg{flex:0 0 auto;margin-top:5px}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+details:last-child{border-bottom:0}
+summary{min-height:56px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:0 0 auto;transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+details p{margin:0 34px 16px 0;font-size:16px;color:var(--ink-2)}
+.policy{font-size:14px;color:var(--ink-2);line-height:1.9}
+.policy h3{font-size:16px;color:var(--ink);margin:16px 0 4px}
+.upsell{background:var(--ink);color:#fff;padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.upsell p{color:#d4d4d4}
+#done{display:none;min-height:100vh;background:var(--paper-2);padding:48px 24px 64px}
+.tcard{background:var(--paper);border:1px solid var(--line);padding:24px;display:flex;gap:16px;align-items:flex-start}
+.tnum{flex:0 0 auto;font-family:var(--mono);font-size:22px;color:var(--ink-3);line-height:1.5}
+.tcard h2{font-size:20px;font-weight:700;line-height:1.4}
+.tcard p{font-size:15px;line-height:1.7;color:var(--ink-2);margin-top:6px}
+footer{padding:24px;text-align:center;font-size:13px;font-weight:500;color:var(--ink-3)}
+footer a{margin:0 8px}
+@media (max-width:640px){.cover{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary svg{transition:none}}
+</style>
+<link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.15.0/moyasar.css">
+<script src="https://cdn.moyasar.com/mpf/1.15.0/moyasar.js" defer></script>
+</head>
+<body>
+
+<div id="landing">
+<header>
+<div class="plane p1" aria-hidden="true"></div><div class="plane p2" aria-hidden="true"></div><div class="plane p3" aria-hidden="true"></div>
+<div class="wrap">
+<div class="top">
+<a class="brand" href="/" aria-label="هاي لينك"><img src="logo.svg" alt="هاي لينك" width="132" height="40"></a>
+<div class="pill">كتيّب التطبيق</div>
+</div>
+<div class="hero">
+<div class="hero-text">
+<img class="cover" src="cover.webp" alt="غلاف كتيّب خطة الـ30 يوم" width="220" height="311">
+<h1>خطة الـ30 يوم:<br>خلّ <span class="mono" style="font-weight:500">Claude</span> <span class="grad">يشتغل</span> معك</h1>
+<p class="sub">من «اسأل Claude» إلى فريق كامل يشتغل معك. مهمة وحدة كل يوم، ربع ساعة، وأغلبها بصوتك من الجوال.</p>
+<div class="facts">
+<div class="fact"><small>المدة</small><b>30 يوم</b></div>
+<div class="fact"><small>كل يوم</small><b>ربع ساعة</b></div>
+<div class="fact"><small>بالنهاية</small><b>شهادة إتمام</b></div>
+</div>
+</div>
+
+<div id="paybox" aria-live="polite">
+<div class="sum"><span>كتيّب «خطة الـ30 يوم» · PDF</span><b><span id="pay-amt"></span> ريال</b></div>
+<p class="note" style="text-align:right">دفعة وحدة. يوصلك رابط التحميل على إيميلك بعد الدفع مباشرة.</p>
+<div class="mysr-form"></div>
+<button type="button" class="back" id="pay-back">رجوع وتعديل البيانات</button>
+</div>
+<form id="checkout" novalidate>
+<div class="buy-head"><img src="cover.webp" alt="" width="72" height="102"><div><b>كتيّب «خطة الـ30 يوم»</b><small>72 صفحة · PDF · بالعربي</small></div></div>
+<div class="price">
+<span class="now" id="price">99</span><span class="cur">ريال</span>
+<span class="per">دفعة وحدة، والكتيّب لك على طول.</span>
+</div>
+<div class="field">
+<label for="name">الاسم</label>
+<input id="name" name="name" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+<label for="email">الإيميل (يوصلك عليه الكتيّب)</label>
+<input id="email" name="email" type="email" class="ltr" autocomplete="email" required>
+</div>
+<div class="field">
+<label for="phone">رقم الجوال</label>
+<input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required>
+</div>
+<div aria-hidden="true" style="position:absolute;right:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">اترك هذا الحقل فارغًا</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="consent"><input id="agree" type="checkbox" required><label for="agree">قرأت <a href="#policy">شروط الشراء وسياسة الاسترداد</a> وأوافق عليها.</label></div>
+<div class="error" id="err" role="alert"></div>
+<button class="btn lime-bg" id="submit" type="submit">اشترِ الكتيّب · 99 ريال</button>
+<div class="pay" aria-label="طرق الدفع"><span>مدى</span><span>Apple Pay</span><span>Visa</span><span>Mastercard</span></div>
+<div class="note">الدفع آمن عبر بوابة دفع سعودية معتمدة.</div>
+</form>
+</div>
+</div>
+</header>
+
+<section>
+<div class="wrap stack">
+<div class="center stack" style="gap:8px"><div class="eyebrow">الخطة</div><h2 class="h2">أربع محطات، كل أسبوع وحدة</h2></div>
+<div class="weeks">
+<div class="week"><div class="d">الأيام 1 إلى 7</div><h3>البرومبت</h3><p>كيف تكلّم Claude بلهجتك وبصوتك، وتعطيه أمثلة وملفات.</p><div class="out">تطلع النتيجة من أول مرة</div></div>
+<div class="week"><div class="d">الأيام 8 إلى 14</div><h3>السكيلز</h3><p>تعلّمه شغلك مرة وحدة بدل ما تعيد الشرح كل يوم.</p><div class="out">6 سكيلز منها سكيل براندك</div></div>
+<div class="week"><div class="d">الأيام 15 إلى 21</div><h3>الكونكتر</h3><p>تربطه بإيميلك وملفاتك وتقويمك وأدواتك.</p><div class="out">5 أدوات مربوطة</div></div>
+<div class="week"><div class="d">الأيام 22 إلى 30</div><h3>الإيفال</h3><p>تقيس النتيجة وتحسّنها كل أسبوع، وتسلّم مشروعك النهائي.</p><div class="out">10 سكيلز مقاسة + شهادة</div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap stack">
+<div class="center stack" style="gap:8px"><div class="eyebrow">من داخل الكتيّب</div><h2 class="h2">صفحة لكل يوم، وجدول تتابع فيه نفسك</h2></div>
+<div class="pages">
+<figure><img src="p-map.webp" alt="صفحة المحطات الأربع" loading="lazy" width="720" height="1018"><figcaption>أربع محطات، وخط النهاية شهادتك</figcaption></figure>
+<figure><img src="p-system.webp" alt="صفحة النظام: أربعة أشياء كل أسبوع" loading="lazy" width="720" height="1018"><figcaption>وش تطلع فيه نهاية كل أسبوع</figcaption></figure>
+<figure><img src="p-cert.webp" alt="صفحة شهادة الإتمام" loading="lazy" width="720" height="1018"><figcaption>شهادة إتمام باسمك من نهى عوض</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section>
+<div class="narrow stack">
+<div class="story">
+<q>ما يلزم تكون تقني. يلزم بس تفتحه كل يوم.</q>
+<p>كانت عندي شركة تسويق تاخذ مني 15,000 ريال في الشهر عشان تدير حملة بس. الحين أديرها بنفسي بتكلفة بين 1,000 و2,000. هالخطة هي نفس الطريق اللي مشيته، بس مرتّب لك يوم بيوم.</p>
+<small>نهى عوض · هاي لينك</small>
+</div>
+<ul class="checks">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30 مهمة يومية على شغلك الحقيقي، مو أمثلة وهمية.</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>برومبتات جاهزة تنسخها وتعدّل اللي بين الأقواس.</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>جدول متابعة 30 يوم، وصفحة أسئلة متكررة.</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>الأسبوع الأول يمشي مع الخطة المجانية من Claude.</li>
+</ul>
+<a class="btn lime-bg" href="#checkout">اشترِ الكتيّب · 99 ريال</a>
+</div>
+</section>
+
+<section>
+<div class="narrow stack">
+<h2 class="h2 center">أسئلة سريعة</h2>
+<div>
+<details><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>لازم لابتوب؟</summary><p>لا. أغلب الأيام تنسوى من الجوال.</p></details>
+<details><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>لازم اشتراك مدفوع في Claude؟</summary><p>الأسبوع الأول يمشي مع الخطة المجانية. السكيلز والكونكتر تحتاج خطة مدفوعة من Claude.</p></details>
+<details><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>إنجليزيتي ضعيفة؟</summary><p>كلّم Claude بالعربي وبلهجتك. الإنجليزي بس في أسماء السكيلز.</p></details>
+<details><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>كيف يوصلني الكتيّب؟</summary><p>بعد الدفع يوصلك إيميل فيه رابط التحميل. شيّك الجنك لو ما لقيته.</p></details>
+</div>
+<div class="upsell">
+<b style="font-size:20px">تبي تطبّق مع ناس ومعك أحد يراجع شغلك؟</b>
+<p>الكتيّب مبني على المشاركة في مجتمع Monetify by Nuha: تنزّل تمرينك، وتعلّق على غيرك، ونهى تراجع مشروعك النهائي وتطلّع شهادتك. أعضاء المجتمع يجيهم الكتيّب هدية.</p>
+<a class="btn lime-bg" href="/join/">اعرف عن المجتمع</a>
+</div>
+</div>
+</section>
+
+<section id="policy">
+<div class="narrow policy">
+<h2 class="h2" style="font-size:24px">شروط الشراء وسياسة الاسترداد</h2>
+<h3>المنتج</h3>
+<p>كتيّب «خطة الـ30 يوم» إلكتروني بصيغة PDF (72 صفحة)، يقدمه هاي لينك (نهى عوض، عمل حر). منتج رقمي بالكامل، ويُرسل رابط تحميله على الإيميل بعد الدفع مباشرة.</p>
+<h3>السعر</h3>
+<p>99 ريال سعودي، دفعة وحدة.</p>
+<h3>الاسترداد</h3>
+<p>لأنه منتج رقمي، ما يُسترد المبلغ بعد إرسال رابط التحميل، إلا إذا تعذّر التحميل لسبب تقني من جهتنا ولم نقدر نحلّه، فيُعاد المبلغ كامل لنفس وسيلة الدفع.</p>
+<h3>الاستخدام</h3>
+<p>الكتيّب للاستخدام الشخصي. ما يجوز إعادة بيعه أو نشره.</p>
+<h3>التواصل</h3>
+<p>nuha@highlink.tech</p>
+</div>
+</section>
+
+<footer><a href="/terms.html">الشروط والأحكام</a>·<a href="/privacy.html">سياسة الخصوصية</a>·<span>© هاي لينك</span></footer>
+</div>
+
+<!-- بعد الدفع -->
+<div id="done">
+<div class="narrow stack">
+<a class="brand" href="/" aria-label="هاي لينك"><img src="logo-ink.svg" alt="هاي لينك" width="132" height="40"></a>
+<div class="stack" style="gap:12px">
+<h1 style="font-size:clamp(32px,6vw,44px)" id="done-title">تم الدفع، والكتيّب في طريقه لإيميلك</h1>
+<p style="font-size:18px;color:var(--ink-2)" id="done-sub">ابدأ اليوم الأول الليلة. ربع ساعة بس.</p>
+</div>
+<div class="stack" style="gap:12px" id="done-steps">
+<div class="tcard"><div class="tnum">1</div><div><h2>افتح إيميلك</h2><p>يوصلك رابط التحميل خلال دقايق. شيّك الجنك لو ما لقيته.</p></div></div>
+<div class="tcard"><div class="tnum">2</div><div><h2>اكتب عهد البداية</h2><p>صفحة 5 في الكتيّب. حدد هدفك وتاريخ بدايتك.</p></div></div>
+<div class="tcard"><div class="tnum">3</div><div><h2>طبّق مع المجتمع</h2><p>التمرين يتحسب لما تشاركه، والشهادة تطلع بعد ما نراجع مشروعك.</p></div></div>
+</div>
+<a class="btn lime-bg" id="next" href="/join/">اعرف عن مجتمع Monetify</a>
+<p class="note">أي مشكلة؟ راسلنا على nuha@highlink.tech</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search);
+
+  // رجوع من ميسّر: ?id=...&status=paid
+  var st = qs.get('status');
+  if (st) {
+    $('landing').style.display = 'none';
+    $('done').style.display = 'block';
+    if (st === 'paid') {
+      var key = 'plan_tracked_' + (qs.get('id') || '');
+      var seen = false; try { seen = !!sessionStorage.getItem(key); } catch(e){}
+      if (window.fbq && !seen) {
+        fbq('track', 'Purchase', { value: CONFIG.PRICE, currency: 'SAR', content_name: 'plan-30' });
+        try { sessionStorage.setItem(key, '1'); } catch(e){}
+      }
+    } else {
+      $('done-title').textContent = 'ما تم الدفع';
+      $('done-sub').textContent = 'ما انخصم منك شي. جرّب مرة ثانية أو استخدم بطاقة ثانية.';
+      $('done-steps').style.display = 'none';
+      var b = $('next'); b.textContent = 'ارجع وحاول مرة ثانية'; b.href = location.pathname;
+    }
+    return;
+  }
+
+  if (!CONFIG.OPEN) {
+    var s = $('submit'); s.disabled = true; s.textContent = 'قريبًا';
+  }
+
+  function showMoyasar(who) {
+    if (!window.Moyasar) { throw new Error('moyasar_not_loaded'); }
+    $('checkout').style.display = 'none';
+    var box = $('paybox'); box.style.display = 'flex';
+    $('pay-amt').textContent = CONFIG.PRICE;
+    var order = 'PLAN-' + Date.now().toString(36).toUpperCase();
+    Moyasar.init({
+      element: '.mysr-form',
+      amount: CONFIG.PRICE * 100,
+      currency: 'SAR',
+      language: 'ar',
+      description: 'كتيب خطة الـ30 يوم · ' + order,
+      publishable_api_key: CONFIG.MOYASAR_PK,
+      // n8n يتحقق من الدفع بالمفتاح السري، يرسل الكتيّب، ويرجّع العميل لهالصفحة بـ ?status=paid
+      callback_url: CONFIG.N8N + '/plan-moyasar-return',
+      methods: ['creditcard', 'applepay'],
+      supported_networks: ['mada', 'visa', 'mastercard'],
+      fixed_width: false,
+      metadata: { product: 'plan-30', order: order, name: who.name, email: who.email, phone: who.phone },
+      apple_pay: { country: 'SA', label: 'هاي لينك', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' }
+    });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('pay-back').addEventListener('click', function(){ location.reload(); });
+
+  $('checkout').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!CONFIG.OPEN) return;
+    var err = $('err'); err.textContent = '';
+    if ($('website').value) return;
+    var name = $('name').value.trim(), email = $('email').value.trim(), phone = $('phone').value.trim();
+    if (name.length < 2) { err.textContent = 'اكتب اسمك.'; $('name').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'اكتب إيميل صحيح.'; $('email').focus(); return; }
+    if (phone.replace(/[^0-9]/g, '').length < 9) { err.textContent = 'اكتب رقم جوالك.'; $('phone').focus(); return; }
+    if (!$('agree').checked) { err.textContent = 'وافق على شروط الشراء أول.'; return; }
+    if (window.fbq) fbq('track', 'InitiateCheckout', { value: CONFIG.PRICE, currency: 'SAR', content_name: 'plan-30' });
+    try { showMoyasar({ name: name, email: email, phone: phone }); }
+    catch (x) { err.textContent = 'صار خلل في بوابة الدفع. جرّب بعد دقايق أو راسلنا على nuha@highlink.tech'; }
+  });
+})();
+</script>
+</body>
+</html>
