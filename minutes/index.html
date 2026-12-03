@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تشخيص الاجتماعات: كم قرار يضيع بعد كل اجتماع؟ | هاي لينك</title>
+<meta name="description" content="7 أسئلة في أقل من دقيقتين تعرف فيها وين تضيع قرارات اجتماعاتكم، واحجز اجتماعًا مجانيًا مع هاي لينك.">
+<meta property="og:title" content="تشخيص الاجتماعات | هاي لينك">
+<meta property="og:description" content="7 أسئلة في أقل من دقيقتين تعرف فيها وين تضيع قرارات اجتماعاتكم.">
+<meta property="og:image" content="https://highlink.tech/og.png">
+<meta property="og:url" content="https://highlink.tech/minutes/">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="icon" href="/favicon.png">
+<script>
+var META_PIXEL_ID = '3008480072833328';
+if (META_PIXEL_ID) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', META_PIXEL_ID);
+fbq('track', 'PageView');
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #f7f9fc; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="tally" title="تشخيص الاجتماعات" allow="fullscreen"></iframe>
+<script>
+  // يمرّر utm_source وغيره من رابط الإعلان للنموذج
+  var q = new URLSearchParams(location.search);
+  if (!q.has('utm_campaign')) q.set('utm_campaign', 'smart-minutes');
+  q.set('transparentBackground', '1');
+  document.getElementById('tally').src = 'https://tally.so/embed/7X2JqA?' + q.toString();
+
+  // يسجّل Lead في بكسل ميتا لما ينرسل النموذج
+  window.addEventListener('message', function (e) {
+    if (typeof e.data !== 'string' || e.data.indexOf('Tally.FormSubmitted') === -1) return;
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'smart-minutes' });
+  });
+</script>
+</body>
+</html>
