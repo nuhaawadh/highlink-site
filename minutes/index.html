@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تشخيص الاجتماعات: كم قرار يضيع بعد كل اجتماع؟ | هاي لينك</title>
-<meta name="description" content="7 أسئلة في أقل من دقيقتين تعرف فيها وين تضيع قرارات اجتماعاتكم، واحجز اجتماعًا مجانيًا مع هاي لينك.">
-<meta property="og:title" content="تشخيص الاجتماعات | هاي لينك">
-<meta property="og:description" content="7 أسئلة في أقل من دقيقتين تعرف فيها وين تضيع قرارات اجتماعاتكم.">
+<title>احجز جلسة تشخيص مجانية لاجتماعاتكم | هاي لينك</title>
+<meta name="description" content="جلسة تشخيص مجانية 30 دقيقة على Google Meet: نوريك كيف يطلع محضر الاجتماع تلقائيًا ويوصل للحضور للاعتماد.">
+<meta property="og:title" content="جلسة تشخيص مجانية لاجتماعاتكم | هاي لينك">
+<meta property="og:description" content="جلسة تشخيص مجانية 30 دقيقة لاجتماعات جهتك.">
 <meta property="og:image" content="https://highlink.tech/og.png">
 <meta property="og:url" content="https://highlink.tech/minutes/">
 <meta name="theme-color" content="#f7f9fc">
@@ -27,6 +27,7 @@ fbq('track', 'PageView');
 <body>
 <iframe id="tally" title="تشخيص الاجتماعات" allow="fullscreen"></iframe>
 <script>
+  var BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3YyBPtaxnGL4zh_uFplGq7HO2ukI6TlXyVv1zvkx8hDZHDXqxJ9bXC_edxToTuTlFNNUjt2uly';
   // يمرّر utm_source وغيره من رابط الإعلان للنموذج
   var q = new URLSearchParams(location.search);
   if (!q.has('utm_campaign')) q.set('utm_campaign', 'smart-minutes');
@@ -37,6 +38,8 @@ fbq('track', 'PageView');
   window.addEventListener('message', function (e) {
     if (typeof e.data !== 'string' || e.data.indexOf('Tally.FormSubmitted') === -1) return;
     if (window.fbq) fbq('track', 'Lead', { content_name: 'smart-minutes' });
+    // يودّيه مباشرة لصفحة اختيار الموعد
+    setTimeout(function () { location.href = BOOKING_URL; }, 1200);
   });
 </script>
 </body>
