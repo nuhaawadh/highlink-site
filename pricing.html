@@ -71,13 +71,10 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .plan .d{display:block;font-size:15px;line-height:1.7;color:var(--ink-2);font-weight:400;margin-top:6px;max-width:46ch}
 .plan .p{font-size:18px;font-weight:700;white-space:nowrap;letter-spacing:0}
 .plan .p span{font-size:14px;color:var(--ink-3);font-weight:400;display:block;margin-top:2px}
-.wathiqa{border:1px solid var(--line);padding:var(--s6);margin:var(--s4) 0 var(--s6)}
-.wathiqa img{width:100%;height:auto;display:block;border:1px solid var(--line);margin-bottom:var(--s6)}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:10px var(--s6);margin:0 0 var(--s4);font-size:15px;line-height:1.6}
-.facts dt{color:var(--ink-3)}
-.facts dd{margin:0;font-weight:500}
-.verify{display:inline-block;font-size:15px;font-weight:500;text-underline-offset:4px}
 .note{font-size:14px;color:var(--ink-3);line-height:1.7;margin:0}
+.flnum{font-size:14px;color:#8a8a8a}
+.flnum a{color:#b8b8b8;text-decoration:none}
+.flnum a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:780px){.plan{display:block}.plan .p{margin-top:var(--s3)}}
 
 </style>
@@ -100,7 +97,19 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   <p class="lead">هذي قائمة الخدمات والمنتجات اللي تقدمها هاي لينك وأسعارها. كل الأسعار بالريال السعودي، والمشاريع تبدأ بعرض مكتوب يحدد النطاق والمدة وشروط الدفع قبل أي مبلغ.</p>
 
   <section>
-    <h2><span class="n mono">01</span>المنتجات الرقمية</h2>
+    <h2><span class="n mono">01</span>الاشتراك التدريبي</h2>
+    <div class="plans">
+      <div class="plan">
+        <div class="t">مجتمع Monetify by Nuha
+          <span class="d">اشتراك شهري في منصة التدريب: كورس «من الصفر إلى أول دخل» على مدى 30 يوم، وتحدي 7 أيام بشهادة إتمام، ومكتبة أدوات وسكيلز جاهزة، ولقاء مباشر شهري، ودعم ومتابعة داخل المجتمع. يتجدد شهريًا وتقدر توقف التجديد في أي وقت.</span>
+        </div>
+        <div class="p">199 ريال<span>شهريًا · سعر الإطلاق</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n mono">02</span>المنتجات الرقمية</h2>
     <div class="plans">
       <div class="plan">
         <div class="t">كتاب «أساسيات Claude»
@@ -112,7 +121,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">02</span>الجلسات الاستشارية</h2>
+    <h2><span class="n mono">03</span>الجلسات الاستشارية</h2>
     <div class="plans">
       <div class="plan">
         <div class="t">جلسة استشارية
@@ -124,7 +133,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">03</span>خدمات التصميم والتطوير</h2>
+    <h2><span class="n mono">04</span>خدمات التصميم والتطوير</h2>
     <div class="plans">
       <div class="plan">
         <div class="t">بناء هوية بصرية كاملة
@@ -149,10 +158,11 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">04</span>الدفع والتسليم</h2>
+    <h2><span class="n mono">05</span>الدفع والتسليم</h2>
     <ul>
       <li>الدفع بالبطاقات (مدى، فيزا، ماستركارد) أو Apple Pay عبر بوابة دفع آمنة.</li>
       <li>كل الأسعار بالريال السعودي، والسعر المعروض هو المبلغ النهائي.</li>
+      <li>الاشتراك التدريبي: يُفتح لك الدخول على المنصة خلال ساعات من إتمام الدفع، ويتجدد تلقائيًا كل شهر لين توقفه.</li>
       <li>المنتجات الرقمية تُسلَّم فورًا على الإيميل بعد إتمام الدفع.</li>
       <li>الجلسة الاستشارية تُحجز خلال 3 أيام عمل من تاريخ الدفع، في موعد يناسبك.</li>
       <li>مشاريع الهوية والمواقع والتطبيقات: مدة التنفيذ تتحدد في العرض المكتوب قبل الدفع.</li>
@@ -160,8 +170,9 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">05</span>الإلغاء والاسترجاع</h2>
+    <h2><span class="n mono">06</span>الإلغاء والاسترجاع</h2>
     <ul>
+      <li><b>الاشتراك التدريبي:</b> ضمان استرداد خلال 15 يوم من أول اشتراك. وتقدر توقف التجديد في أي وقت، ويبقى دخولك شغال لنهاية الشهر المدفوع، وما يُخصم عليك شهر جديد.</li>
       <li><b>المنتجات الرقمية:</b> المحتوى يُسلَّم كاملًا لحظة الشراء، فما فيه استرجاع بعد التحميل. وإذا ما وصلك الملف أو وصل ناقص، راسلنا خلال 7 أيام ونرسله لك من جديد أو نرجّع المبلغ كامل.</li>
       <li><b>الجلسة الاستشارية:</b> تقدر تؤجّل أو تلغي قبل 24 ساعة من الموعد والمبلغ يرجع كامل. بعد هذي المدة أو في حال عدم الحضور، تُحتسب الجلسة.</li>
       <li><b>المشاريع:</b> تقدر توقف المشروع في أي وقت ببلاغ مكتوب، وتدفع مقابل اللي أُنجز حتى تاريخ الإيقاف ويُسلَّم لك كامل، حسب البند 10 في <a href="terms.html">الشروط والأحكام</a>.</li>
@@ -169,23 +180,6 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     </ul>
   </section>
 
-  <section>
-    <h2><span class="n mono">06</span>وثيقة العمل الحر</h2>
-    <p>هاي لينك نشاط فردي تديره نهى عوض آل مشهور بوثيقة ممارس حر صادرة من وزارة الموارد البشرية والتنمية الاجتماعية.</p>
-    <div class="wathiqa">
-      <img src="wathiqa.png" alt="وثيقة ممارس حر صادرة من وزارة الموارد البشرية والتنمية الاجتماعية باسم نهى عوض آل مشهور">
-      <dl class="facts">
-        <dt>حاملة الوثيقة</dt><dd>نهى عوض ابن علي آل مشهور · NUHA AWADH A AL MASHHUR</dd>
-        <dt>الفئة</dt><dd>الخدمات التخصصية</dd>
-        <dt>المهنة</dt><dd>تصميم الجرافيك</dd>
-        <dt>رمز الوثيقة</dt><dd class="mono" style="font-size:15px">FL-461397373</dd>
-        <dt>تاريخ الإصدار</dt><dd>4 ديسمبر 2025</dd>
-        <dt>تاريخ الانتهاء</dt><dd>31 ديسمبر 2026</dd>
-      </dl>
-      <a class="verify" href="https://freelance.qiwa.sa/certificate-validation/certificate-validation-details/RkwtNDYxMzk3Mzcz" target="_blank" rel="noopener">تحقّق من الوثيقة على منصة العمل الحر</a>
-      <p class="note" style="margin-top:12px">رقم الهوية مُخفي في الصورة لأسباب خصوصية. رمز الوثيقة ظاهر، ويكفي للتحقق منها عبر الرابط أعلاه.</p>
-    </div>
-  </section>
 
   <section>
     <h2><span class="n mono">07</span>التواصل</h2>
@@ -203,7 +197,19 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   <p class="lead">These are the services and products Highlink offers, and what they cost. All prices are in Saudi riyals. Project work starts with a written proposal that sets out the scope, timeline and payment terms before any money changes hands.</p>
 
   <section>
-    <h2><span class="n mono">01</span>Digital products</h2>
+    <h2><span class="n mono">01</span>Training subscription</h2>
+    <div class="plans">
+      <div class="plan">
+        <div class="t">Monetify by Nuha community
+          <span class="d">A monthly subscription to the training platform: the 30-day "From zero to first income" course, a 7-day challenge with a completion certificate, a library of ready-made tools and skills, a monthly live call, and support inside the community. It renews monthly and you can stop the renewal at any time.</span>
+        </div>
+        <div class="p">SAR 199<span>per month · launch price</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n mono">02</span>Digital products</h2>
     <div class="plans">
       <div class="plan">
         <div class="t">"Claude Essentials" book
@@ -215,7 +221,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">02</span>Consulting sessions</h2>
+    <h2><span class="n mono">03</span>Consulting sessions</h2>
     <div class="plans">
       <div class="plan">
         <div class="t">Consulting session
@@ -227,7 +233,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">03</span>Design and development</h2>
+    <h2><span class="n mono">04</span>Design and development</h2>
     <div class="plans">
       <div class="plan">
         <div class="t">Full visual identity
@@ -252,10 +258,11 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">04</span>Payment and delivery</h2>
+    <h2><span class="n mono">05</span>Payment and delivery</h2>
     <ul>
       <li>Payment by card (mada, Visa, Mastercard) or Apple Pay through a secure payment gateway.</li>
       <li>All prices are in Saudi riyals, and the price shown is the final amount.</li>
+      <li>Training subscription: your access to the platform opens within hours of payment, and renews automatically each month until you stop it.</li>
       <li>Digital products are delivered by email immediately after payment.</li>
       <li>Consulting sessions are booked within 3 working days of payment, at a time that suits you.</li>
       <li>Identity, website and app projects: the timeline is set in the written proposal before payment.</li>
@@ -263,8 +270,9 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
   </section>
 
   <section>
-    <h2><span class="n mono">05</span>Cancellation and refunds</h2>
+    <h2><span class="n mono">06</span>Cancellation and refunds</h2>
     <ul>
+      <li><b>Training subscription:</b> a 15-day money-back guarantee on your first subscription. You can stop the renewal at any time; your access stays open until the end of the month you paid for, and you are not charged for a new one.</li>
       <li><b>Digital products:</b> the content is delivered in full at the moment of purchase, so it cannot be refunded once downloaded. If the file does not arrive, or arrives incomplete, write to us within 7 days and we will resend it or refund you in full.</li>
       <li><b>Consulting sessions:</b> you can reschedule or cancel up to 24 hours before the session for a full refund. After that, or if you do not attend, the session is counted as held.</li>
       <li><b>Projects:</b> you can stop a project at any time with written notice. You pay for the work completed up to that date and receive everything built so far, as set out in clause 10 of the <a href="terms.html">terms and conditions</a>.</li>
@@ -272,23 +280,6 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     </ul>
   </section>
 
-  <section>
-    <h2><span class="n mono">06</span>Freelance certificate</h2>
-    <p>Highlink is a sole proprietorship run by Nuha Awadh Al Mashhur under a Freelancing Practitioner Certificate issued by the Ministry of Human Resources and Social Development.</p>
-    <div class="wathiqa">
-      <img src="wathiqa.png" alt="Freelancing Practitioner Certificate issued by the Ministry of Human Resources and Social Development to Nuha Awadh Al Mashhur">
-      <dl class="facts">
-        <dt>Holder</dt><dd>NUHA AWADH A AL MASHHUR</dd>
-        <dt>Role</dt><dd>Specialized Services</dd>
-        <dt>Speciality</dt><dd>Graphic Design</dd>
-        <dt>Document ID</dt><dd class="mono" style="font-size:15px">FL-461397373</dd>
-        <dt>Issue date</dt><dd>4 December 2025</dd>
-        <dt>Expiry date</dt><dd>31 December 2026</dd>
-      </dl>
-      <a class="verify" href="https://freelance.qiwa.sa/certificate-validation/certificate-validation-details/RkwtNDYxMzk3Mzcz" target="_blank" rel="noopener">Verify this certificate on the Qiwa freelance platform</a>
-      <p class="note" style="margin-top:12px">The national ID number is masked in the image for privacy. The document ID is shown and is enough to verify the certificate through the link above.</p>
-    </div>
-  </section>
 
   <section>
     <h2><span class="n mono">07</span>Contact</h2>
@@ -305,6 +296,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     <span><a href="/">Highlink · هاي لينك</a></span>
     <span><a href="pricing.html">الأسعار · Pricing</a> &nbsp;·&nbsp; <a href="privacy.html">سياسة الخصوصية · Privacy</a> &nbsp;·&nbsp; <a href="terms.html">الشروط والأحكام · Terms</a></span>
     <span><a href="mailto:info@highlink.tech">info@highlink.tech</a></span>
+    <span class="flnum">وثيقة عمل حر رقم <a href="https://freelance.qiwa.sa/certificate-validation/certificate-validation-details/RkwtNDYxMzk3Mzcz">FL-461397373</a></span>
   </div>
 </footer>
 
