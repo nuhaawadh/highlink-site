@@ -285,10 +285,20 @@ const NOTIFS=[
 {id:'n3',t:'نهى ردت على سؤالك في المجتمع',h:'community',ago:'قبل يومين'},
 {id:'n4',t:'باقي لك ٧ أيام في التحدي، ابدأ اليوم الأول',h:'challenge',ago:'قبل ٣ أيام'}];
 const NEWS=[
-{id:'a1',src:'Claude',c:'#D97757',ago:'قبل ساعتين',dur:160,t:'ميزة جديدة في Claude تختصر عليك شغل المحتوى',what:'نزلت ميزة جديدة، وهذا الفيديو يشرح لك وش هي في دقيقتين.',change:'لو تكتب محتوى كل يوم، صرت تقدر تخلي Claude يجهز لك المسودة من ملفات مشروعك مباشرة.',say:'جهّز لي ٣ أفكار بوست من ملفات مشروعي',course:'brand'},
-{id:'a2',src:'ChatGPT',c:'#10A37F',ago:'أمس',dur:135,t:'تحديث جديد في ChatGPT... جربناه مع Claude على نفس الطلب',what:'جربنا نفس الطلب على الاثنين، وهذا الفرق بينهم.',change:'تعرف متى تستخدم كل أداة بدل ما تدفع على الاثنين.',say:'اكتب لي إعلان لعرض نهاية الأسبوع',course:'basics'},
-{id:'a3',src:'Claude Code',c:'#D97757',ago:'قبل ٣ أيام',dur:125,t:'تحديث في Claude Code يسهّل عليك الأتمتة',what:'وش تغير في Claude Code، ومين يستفيد منه.',change:'بناء الأتمتة صار أسرع، وتقدر تجربه في اليوم الثالث من التحدي.',say:'رتّب لي خطوات أتمتة ترسل لي ملخص الطلبات كل صباح',course:'challenge'},
-{id:'a4',src:'Gemini',c:'#4285F4',ago:'قبل أسبوع',dur:110,t:'Gemini نزّل تحديث للصور... هل يفرق معك؟',what:'نشرح التحديث ونقارنه بالأدوات اللي نستخدمها.',change:'لو تصمم بوستات، هذا ممكن يوفر عليك خطوة.',say:'صمم لي بوست بهوية براندي من هذي الصورة',course:'design'}];
+{id:'claude-live-translation',src:'Claude',c:'#D97757',date:'2026-12-17',dur:49,b:'news-902',t:'الترجمة الفورية في Claude: يترجم بينك وبين عميلك بصوت مسموع',url:'https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/',srcName:'إعلان Anthropic عن تحديث الصوت',
+ what:'Claude صار يترجم محادثة بين شخصين يتكلمون لغات مختلفة، بصوت مسموع، من جوال واحد.',
+ pts:['ميزة تجريبية في تطبيق Claude على الآيفون والأندرويد','للباقات المدفوعة: Pro وMax وUltra، وتشتغل على ٥٠ لغة','وضع الصوت صار يدعم ٥٠ لغة بدل ١٥، وتقدر تعطيه مهام وهو يسمعك'],
+ tip:'قل للشخص الثاني إن Claude هو اللي يترجم، وتأكد بنفسك من الأشياء المهمة مثل الأسعار والمواعيد.',
+ who:[['صاحب محل','يتفاهم مع عملاء من جنسيات مختلفة بدون مترجم'],['صاحب منشأة','يشرح للعمال المطلوب بلغتهم'],['مشترك Pro وفوق','يقدر يجربها الحين من تطبيق الجوال']],
+ say:'أبيك تترجم بيني وبين عميل يتكلم إنجليزي عن أسعار خدماتي',course:'basics'},
+{id:'claude-quick-write',src:'Claude',c:'#D97757',date:'2026-12-17',dur:52,b:'news-901',t:'Quick Write من Claude: تكلّم بدل ما تكتب في أي برنامج',url:'https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/',srcName:'إعلان Anthropic عن تحديث الصوت',
+ what:'تضغط اختصار في الكيبورد وتتكلم، وكلامك ينكتب مكان المؤشر في أي برنامج أو موقع على جهازك.',
+ pts:['ميزة تجريبية في تطبيق Claude للكمبيوتر: ماك وويندوز ولينكس','متاحة حتى للباقة المجانية','ما تشتغل في التيرمنال ولا في خانات كلمة السر، والصوت ما ينحفظ','الإملاء صار يدعم ٦٠ لغة بدل ٢٣'],
+ tip:'تقدر تطلب منه يرتب كلامك أو يغير أسلوبه، ولو صححت نفسك وأنت تتكلم يكتب النسخة الأخيرة بس.',
+ who:[['اللي يرد على عملاء كل يوم','يقول الرد بصوته ويطلع مرتب'],['صانع محتوى','يملي فكرة البوست بدل ما يكتبها'],['أي مشترك حتى المجاني','يقدر يجربها من تطبيق الكمبيوتر']],
+ say:'رتّب لي هذا الرد اللي قلته بصوتي وخلّه رسمي',course:'writing'}];
+const agoTxt=d=>{const n=Math.floor((Date.now()-new Date(d+'T12:00:00+03:00'))/864e5);return n<=0?'اليوم':n===1?'أمس':n===2?'قبل يومين':n<=10?'قبل '+AR(n)+' أيام':n<14?'قبل أسبوع':new Date(d).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long'})};
+NEWS.forEach(n=>{n.ago=agoTxt(n.date)});
 const STORE=[
 {t:'كيت فريق التسويق للمحلات',d:'سكيلات جاهزة تخلي Claude يدير تسويق محلك: أفكار، كتابة، تصميم، وجدولة.',tag:'كيت Claude'},
 {t:'ورك فلوز n8n جاهزة',d:'أتمتات تنسخها وتشغلها على طول: الطلبات، الردود، والتقارير.',tag:'أتمتة'},
@@ -467,16 +477,17 @@ function wireChallenge(){document.querySelectorAll('[data-day]').forEach(f=>f.on
 /* news */
 function vNews(){
  return shell('news',`<header class="ph"><p style="margin:0 0 4px">أول ما ينزل الخبر... يوصلك هنا.</p><h1>أخبار الذكاء الاصطناعي</h1><p>في فيديو قصير يشرح لك وش يتغير في شغلك.</p></header>
- <div class="grid">${NEWS.map((n,i)=>`<a class="card nw" href="#news-${n.id}"><div class="nv">${i===0?'<span class="chip lt">آخر خبر</span>':''}<span class="nd">${I.play}فيديو · ${mmss(n.dur)}</span></div><div class="ns"><i style="background:${n.c}"></i><b>${esc(n.src)}</b><small>${esc(n.ago)}</small></div><h3>${esc(n.t)}</h3><p>${esc(n.what)}</p></a>`).join('')}</div>
- <p class="sample">الأخبار هنا أمثلة للعرض. بعد الربط تنزل أخبار حقيقية بفيديوهات من عندك.</p>`);
+ <div class="grid">${NEWS.map((n,i)=>`<a class="card nw" href="#news-${n.id}"><div class="nv" style="background:#0b1120 url(v/${n.id}.jpg) center/cover">${i===0?'<span class="chip lt">آخر خبر</span>':''}<span class="nd">${I.play}فيديو · ${mmss(n.dur)}</span></div><div class="ns"><i style="background:${n.c}"></i><b>${esc(n.src)}</b><small>${esc(n.ago)}</small></div><h3>${esc(n.t)}</h3><p>${esc(n.what)}</p></a>`).join('')}</div>
+ `);
 }
 function vNewsItem(id){
  const n=NEWS.find(x=>x.id===id);if(!n)return vNews();const sn=new Set(G('seenNews',[]));sn.add(id);P('seenNews',[...sn]);const c=C(n.course);
  return shell('news',`<a class="btn sm g" href="#news">${I.prev}الأخبار</a><div class="lw" style="margin-top:16px"><div>
- <div class="vid"><span class="wm">${esc(me().email)}</span><button class="pl" data-demo aria-label="تشغيل">${I.play}</button><span class="cap">${mmss(n.dur)}</span></div>
+ ${(window.BUNNY||{})[n.b]?`<div class="vid real"><iframe src="https://iframe.mediadelivery.net/embed/847880/${BUNNY[n.b]}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe></div>`:`<div class="vid" style="background:#0b1120 url(v/${n.id}.jpg) center/cover"><span class="cap">الفيديو يجهز قريب</span></div>`}
  <div class="ns" style="margin-top:16px"><i style="background:${n.c}"></i><b>${esc(n.src)}</b><small>${esc(n.ago)}</small></div><h1 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:8px 0 18px">${esc(n.t)}</h1>
- <section class="card" style="margin-bottom:14px"><h2 class="h2s">وش صار</h2><p>${esc(n.what)}</p></section>
- <section class="card" style="margin-bottom:14px"><h2 class="h2s">وش يتغير في شغلك</h2><p>${esc(n.change)}</p></section>
+ ${n.url?`<a class="mut" href="${esc(n.url)}" target="_blank" rel="noopener" style="display:inline-block;margin:-8px 0 16px;font-size:14px">المصدر: ${esc(n.srcName||n.src)}</a>`:''}
+ <section class="card" style="margin-bottom:14px"><h2 class="h2s">وش صار؟</h2><p>${esc(n.what)}</p>${n.pts?`<ul style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">${n.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${n.tip?`<p class="mut" style="margin-top:10px">${esc(n.tip)}</p>`:''}</section>
+ <section class="card" style="margin-bottom:14px"><h2 class="h2s">وش يغيّر في شغلك؟</h2>${(n.who||[]).map(([a,b])=>`<p style="margin:8px 0"><b class="lt">${esc(a)}</b> ${esc(b)}</p>`).join('')}</section>
  <section class="card" style="margin-bottom:14px"><h2 class="h2s">جرّبه الحين</h2><p class="mut">قل لـClaude:</p><div class="copy"><div class="ch"><span>«${esc(n.say)}»</span><button class="btn sm" data-copy="${esc(n.say)}">انسخ</button></div></div></section>
  ${c?`<a class="card tl" href="#course-${c.id}"><span class="ic">${I.play}</span><div><h3>تعلمه بالتفصيل</h3><p>${esc(c.title)}</p></div></a>`:''}
  </div><aside class="card">${chatBox('n:'+id,['اشرح لي الخبر ببساطة','كيف أطبقه في شغلي؟'])}</aside></div>`);
