@@ -206,6 +206,7 @@ main{padding:28px clamp(16px,3vw,40px) 110px;max-width:1240px;width:100%}
 <script src="supabase.js"></script>
 <script src="bunny.js"></script>
 <script src="news.js"></script>
+<script src="lessonx.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -400,6 +401,11 @@ function vLesson(id,n){
   <p class="mut">${esc(c.title)}</p>
   <div class="lnav">${pv?`<a class="btn g" href="#lesson-${id}-${n-1}">${I.prev}السابق</a>`:'<span></span>'}
    <button class="btn p" id="doneBtn">${d.has(n)?I.check+'خلّصته':nx?'خلّصت الدرس، التالي':'خلّصت الدورة'}${nx?I.next:''}</button></div>
+  ${(()=>{const X=(window.LX||{})[id+'-'+n];if(!X)return'';return `<section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:14px">من الدرس</h2>
+   ${X.steps?`<h3 style="font-size:16px;margin-bottom:8px">الخطوات</h3><ol class="steps" style="margin-bottom:14px">${X.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+   ${X.prompts?`<h3 style="font-size:16px;margin-bottom:8px">جاهز للنسخ</h3>${X.prompts.map(([h,v])=>`<div class="copy" style="margin-bottom:12px"><div class="ch"><span>${esc(h)}</span><button class="btn sm" data-copy="${esc(v)}">انسخ</button></div><div class="cb" style="white-space:pre-line">${esc(v)}</div></div>`).join('')}`:''}
+   ${X.notes?X.notes.map(t=>`<p class="mut" style="font-size:14px;margin-top:8px">💡 ${esc(t)}</p>`).join(''):''}
+  </section>`})()}
   <section class="card"><h2 style="font-size:19px;margin-bottom:14px">طبّق الدرس</h2>
    <p class="mut" style="margin-bottom:14px">${ap.need?'تحتاج: '+esc(ap.need):`تحتاج: Claude${c.id==='challenge'?' وClaude Code':''}، والسكيلز من صفحة <a class="lt" href="#tools">الأدوات</a>.`}</p>
    ${(l.res||[]).map(([h,v])=>`<div class="copy" style="margin-bottom:14px"><div class="ch"><span>${esc(h)}</span><button class="btn sm" data-copy="${esc(v)}">انسخ</button></div><div class="cb" style="direction:ltr;text-align:left">${esc(v)}</div></div>`).join('')}
