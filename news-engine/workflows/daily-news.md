@@ -5,7 +5,7 @@
 
 ## المدخلات
 - متغيرات البيئة (تجي من برومبت المهمة المجدولة، ما تنكتب في أي ملف في الريبو):
-  `N8N_BASE`, `MONETIFY_KEY`, `VOICE_ID`, `MODEL_ID` (افتراضي eleven_v3)
+  `N8N_BASE`, `MONETIFY_KEY`. الصوت يختاره n8n بالاسم «Nuha - Monetify»، و`MODEL_ID` اختياري (افتراضي eleven_v3)
 - الريبو `nuhaawadh/highlink-site` فرع `monetify-platform`.
 
 ## الأدوات (news-engine/tools)

@@ -1,11 +1,11 @@
 """صوت الخبر: يرسل النص لـn8n (ElevenLabs بصوت نهى) ويرجع tts.mp3 + caps.json.
 usage: python3 tts.py WORKDIR SCRIPT.txt
-env: N8N_BASE, MONETIFY_KEY, VOICE_ID, MODEL_ID"""
+env: N8N_BASE, MONETIFY_KEY, (VOICE_NAME, MODEL_ID اختياري)"""
 import sys,os,json,base64,re,urllib.request
 wd,sp=sys.argv[1],sys.argv[2];os.makedirs(wd,exist_ok=True)
 text=open(sp).read().strip()
 req=urllib.request.Request(os.environ['N8N_BASE'].rstrip('/')+'/webhook/monetify-news-tts',
- data=json.dumps({'text':text,'voice_id':os.environ['VOICE_ID'],'model_id':os.environ.get('MODEL_ID','eleven_v3')}).encode(),
+ data=json.dumps({'text':text,'voice_name':os.environ.get('VOICE_NAME','Nuha - Monetify'),'model_id':os.environ.get('MODEL_ID','eleven_v3')}).encode(),
  headers={'Content-Type':'application/json','x-monetify-key':os.environ['MONETIFY_KEY']})
 r=json.load(urllib.request.urlopen(req,timeout=300))
 open(f'{wd}/tts.mp3','wb').write(base64.b64decode(r['audio_base64']))
