@@ -388,7 +388,9 @@ function vCourse(id){
 function vLesson(id,n){
  const c=C(id);n=+n;const l=c&&c.lessons[n-1];if(!l||!unlocked(c)||!l.v)return vCourse(id);
  P('last',{c:id,n});const d=done(id);const nx=c.lessons[n];const pv=c.lessons[n-2];
- const prompt=`أبغاك تساعدني أطبق درس «${l.t}» على مشروعي.\nمشروعي هو: ...\nابدأ بسؤالي عن اللي تحتاجه، وبعدها نفذ معي خطوة خطوة.`;
+ const AP={'basics-1':{need:'حساب Claude، والمجاني يكفي لهذا الدرس.',prompt:'عرّف نفسك لي بكلام بسيط، وقل لي وش تقدر تسوي لي في شغلي.\nشغلي هو: ...\nأعطني ثلاث أمثلة أقدر أجربها معك اليوم.'}};
+ const ap=AP[id+'-'+n]||{};
+ const prompt=ap.prompt||`أبغاك تساعدني أطبق درس «${l.t}» على مشروعي.\nمشروعي هو: ...\nابدأ بسؤالي عن اللي تحتاجه، وبعدها نفذ معي خطوة خطوة.`;
  return shell('courses',`<div class="lnav" style="margin-top:0"><a class="btn sm g" href="#course-${id}">${I.prev}${esc(c.title)}</a><span class="chip">درس ${AR(n)} من ${AR(c.lessons.length)}</span></div>
  <div class="lw"><div>
   ${l.v?`<div class="vid real" id="vid" data-sec="${l.sec}">${l.b?`<iframe id="rv" src="https://iframe.mediadelivery.net/embed/847880/${l.b}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video id="rv" src="${l.v}" poster="${l.poster}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`}<span class="wm">${esc(me().email)}</span></div>`:`<div class="vid" id="vid" data-sec="${l.sec}"><span class="wm">${esc(me().email)}</span><div class="seg-now" id="segNow"></div><button class="pl" id="playBtn" aria-label="تشغيل">${I.play}</button>
@@ -399,7 +401,7 @@ function vLesson(id,n){
   <div class="lnav">${pv?`<a class="btn g" href="#lesson-${id}-${n-1}">${I.prev}السابق</a>`:'<span></span>'}
    <button class="btn p" id="doneBtn">${d.has(n)?I.check+'خلّصته':nx?'خلّصت الدرس، التالي':'خلّصت الدورة'}${nx?I.next:''}</button></div>
   <section class="card"><h2 style="font-size:19px;margin-bottom:14px">طبّق الدرس</h2>
-   <p class="mut" style="margin-bottom:14px">تحتاج: Claude${c.id==='challenge'?' وClaude Code':''}، والسكيلز من صفحة <a class="lt" href="#tools">الأدوات</a>.</p>
+   <p class="mut" style="margin-bottom:14px">${ap.need?'تحتاج: '+esc(ap.need):`تحتاج: Claude${c.id==='challenge'?' وClaude Code':''}، والسكيلز من صفحة <a class="lt" href="#tools">الأدوات</a>.`}</p>
    ${(l.res||[]).map(([h,v])=>`<div class="copy" style="margin-bottom:14px"><div class="ch"><span>${esc(h)}</span><button class="btn sm" data-copy="${esc(v)}">انسخ</button></div><div class="cb" style="direction:ltr;text-align:left">${esc(v)}</div></div>`).join('')}
    <ol class="steps"><li>شوف الدرس للنهاية.</li><li>افتح Claude والصق هذا الطلب:<div class="copy"><div class="ch"><span>أرسل هذا لـClaude حقك</span><button class="btn sm" data-copy="${esc(prompt)}">انسخ</button></div><div class="cb">${esc(prompt)}</div></div></li><li>شارك نتيجتك في <a class="lt" href="#community">المجتمع</a> عشان نشوفها ونعلّق عليها.</li></ol>
   </section></div>
