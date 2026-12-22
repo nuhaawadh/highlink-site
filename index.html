@@ -203,6 +203,7 @@ main{padding:28px clamp(16px,3vw,40px) 110px;max-width:1240px;width:100%}
 .hp-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:24px 0 40px;border-top:1px solid var(--ln);color:var(--mut);font-size:14px}
 @media(max-width:800px){.orb{order:-1;width:min(320px,80vw);margin:-10px auto -30px}.hp-hero{grid-template-columns:minmax(0,1fr);padding-top:16px;gap:10px}.hp-pts,.hp-how{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="bunny.js"></script>
 <script src="news.js"></script>
 <script>
@@ -298,19 +299,39 @@ const SEED=[
 {id:'p3',a:'ريم',cat:'أسئلة',t:'الكونكتر ما يظهر عندي',b:'ربطت Canva بس ما يظهر في المحادثة، وش الحل؟',l:3,cm:[['نهى','افتحي زر + وفعّليه من قائمة الكونكترز']],ago:'قبل ساعة'}
 ];
 
-/* ---------- api layer (demo in the browser; swapped for the real server later) ---------- */
+/* ---------- api layer: Supabase ---------- */
+const SB=window.supabase.createClient('https://bdrespogxbpifquqnshi.supabase.co','sb_publishable_jbFrCxKKLiAjegLY_r1bqQ_lmQHRZ6k');
 const api={
- sendCode(email){const code=String(Math.floor(100000+Math.random()*900000));P('pending',{email,code,at:Date.now()});return code},
- verify(email,code){const p=G('pending',null);if(!p||p.email!==email)return'nocode';if(Date.now()-p.at>6e5)return'expired';if(p.code!==code)return'bad';S.del('pending');delete mem.pending;return'ok'},
- pay(){const now=Date.now();const o=G('sub',null);P('sub',{plan:'سنوي',price:199,start:o?.start||now,until:Math.max(now,o?.until||0)+365*864e5});return true}
+ async sendCode(email,name,login){const {error}=await SB.auth.signInWithOtp({email,options:{shouldCreateUser:!login,data:name?{name}:undefined}});
+  if(!error)return'ok';const m=(error.message||'').toLowerCase();return m.includes('signups not allowed')||m.includes('not found')?'nouser':m.includes('rate')||error.status===429?'rate':'err'},
+ async verify(email,code){const {error}=await SB.auth.verifyOtp({email,token:code,type:'email'});if(!error)return'ok';return /expired/i.test(error.message)?'expired':'bad'},
+ pay(){toast('الدفع الإلكتروني يفتح خلال أيام. تقدر تراسلنا على info@highlink.tech');return false}
 };
+async function sync(){
+ const {data:{session}}=await SB.auth.getSession();
+ if(!session){['user','sub','devs','ch'].forEach(k=>{S.del(k);delete mem[k]});return false}
+ const uid=session.user.id;
+ const [pr,sb,dv,pg,ch]=await Promise.all([
+  SB.from('profiles').select('name,is_admin,points').eq('id',uid).maybeSingle(),
+  SB.from('subscriptions').select('plan,price,start_at,until').eq('user_id',uid).order('until',{ascending:false}).limit(1),
+  SB.from('devices').select('device_id,label,last_seen').order('last_seen',{ascending:false}),
+  SB.from('progress').select('course,lesson'),
+  SB.from('challenge').select('day,note')]);
+ const p=pr.data||{};P('user',{name:p.name||session.user.user_metadata?.name||'',email:session.user.email,admin:!!p.is_admin});P('pts',p.points||0);
+ const s0=(sb.data||[])[0];
+ P('sub',p.is_admin?{plan:'إدارة',price:0,start:0,until:4102444800000}:s0?{plan:s0.plan,price:s0.price,start:Date.parse(s0.start_at),until:Date.parse(s0.until)}:null);
+ P('devs',(dv.data||[]).map(d=>({id:d.device_id,label:d.label,at:Date.parse(d.last_seen)})));
+ const byC={};(pg.data||[]).forEach(r=>(byC[r.course]=byC[r.course]||[]).push(r.lesson));Object.entries(byC).forEach(([c,l])=>P('done.'+c,l));
+ const chs={};(ch.data||[]).forEach(r=>chs[r.day]=r.note);P('ch',chs);
+ return true;
+}
 const devId=()=>{let d=G('dev',null);if(!d){d=Math.random().toString(36).slice(2,10);P('dev',d)}return d};
 const devLabel=()=>{const u=navigator.userAgent;const os=/iPhone|iPad/.test(u)?'آيفون':/Android/.test(u)?'أندرويد':/Mac/.test(u)?'ماك':/Windows/.test(u)?'ويندوز':/Linux/.test(u)?'لينكس':'جهاز';const br=/Edg\//.test(u)?'إيدج':/CriOS|Chrome/.test(u)?'كروم':/Firefox|FxiOS/.test(u)?'فايرفوكس':/Safari/.test(u)?'سفاري':'متصفح';return os+' · '+br};
 const devs=()=>G('devs',[]);
-const addDev=()=>{const id=devId(),d=devs();const f=d.find(x=>x.id===id);if(f){f.at=Date.now();P('devs',d);return'ok'}if(d.length>=2)return'full';P('devs',[...d,{id,label:devLabel(),at:Date.now()}]);return'ok'};
-const rmDev=id=>P('devs',devs().filter(x=>x.id!==id));
+const addDev=async()=>{const {data,error}=await SB.rpc('register_device',{p_device:devId(),p_label:devLabel()});return error?'err':data};
+const rmDev=id=>{P('devs',devs().filter(x=>x.id!==id));return SB.from('devices').delete().eq('device_id',id)};
 const me=()=>G('user',null);const sub=()=>G('sub',null);const subscribed=()=>{const s=sub();return !!s&&s.until>Date.now()};
-const done=id=>new Set(G('done.'+id,[]));const markDone=(id,n)=>{const d=done(id);d.add(n);P('done.'+id,[...d])};
+const done=id=>new Set(G('done.'+id,[]));const markDone=(id,n)=>{const d=done(id);d.add(n);P('done.'+id,[...d]);SB.from('progress').upsert({user_id:undefined,course:id,lesson:n}).then(()=>{})};
 const prog=c=>{const d=done(c.id);const k=c.lessons.filter(l=>d.has(l.n)).length;return{k,t:c.lessons.length,p:Math.round(k/c.lessons.length*100)}};
 const soon=c=>!c.lessons.some(l=>l.v);
 const unlocked=c=>{if(!c.lockDays)return true;const s=sub();return s&&Date.now()-s.start>=c.lockDays*864e5};
@@ -426,10 +447,21 @@ function vAssistant(){
 }
 
 /* community */
+const agoTs=t=>{const m=Math.floor((Date.now()-Date.parse(t))/6e4);return m<2?'الحين':m<60?'قبل '+AR(m)+' د':m<1440?'قبل '+AR(Math.floor(m/60))+' س':agoTxt(new Date(t).toISOString().slice(0,10))};
+async function loadFeed(){
+ const uid=(await SB.auth.getUser()).data.user?.id;
+ const [f,lk,lb]=await Promise.all([SB.from('feed').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(100),
+  SB.from('likes').select('post_id').eq('user_id',uid),SB.rpc('leaderboard')]);
+ mem.feed=(f.data||[]).map(p=>({id:String(p.id),a:p.author||'عضو',admin:p.admin,cat:p.cat,t:p.title,b:p.body,l:+p.likes,n:+p.comments,ago:agoTs(p.created_at),pin:p.pinned,mine:p.user_id===uid,cm:(mem.cms||{})[p.id]}));
+ mem.liked=new Set((lk.data||[]).map(x=>String(x.post_id)));mem.lb=(lb.data||[]).map(x=>[x.name||'عضو',x.points]);mem.feedAt=Date.now();
+}
+async function loadCm(id){const {data}=await SB.from('comments').select('body,created_at,user_id,profiles(name)').eq('post_id',id).order('created_at');mem.cms=mem.cms||{};mem.cms[id]=(data||[]).map(c=>[c.profiles?.name||'عضو',c.body])}
 function vCommunity(){
- const cat=G('cat','الكل');const posts=G('posts',SEED);const liked=new Set(G('liked',[]));
+ if(mem.feed&&Date.now()-mem.feedAt>60000)loadFeed().then(()=>location.hash==='#community'&&render());
+ if(!mem.feed){loadFeed().then(render);return shell('community',`<header class="ph"><h1>المجتمع</h1></header><p class="mut">نجهّز المنشورات...</p>`)}
+ const cat=G('cat','الكل');const posts=mem.feed.map(p=>({...p,cm:(mem.cms||{})[p.id]||[]}));const liked=mem.liked;
  const list=posts.filter(p=>cat==='الكل'||p.cat===cat).sort((a,b)=>(b.pin||0)-(a.pin||0));
- const lb=[['خالد',86],['ريم',61],['سارة',44],[me().name,G('pts',0)]].sort((a,b)=>b[1]-a[1]);
+ const lb=mem.lb||[];
  return shell('community',`<header class="ph"><h1>المجتمع</h1><p>اسأل، شارك نتايجك، وشوف وش يبني غيرك. نهى ترد على الأسئلة هنا.</p></header>
  <div class="cgrid"><div>
   <form class="card" id="newPost" style="margin-bottom:16px"><input class="inp" name="t" placeholder="عنوان منشورك" required style="margin-bottom:10px"><textarea class="inp" name="b" rows="3" placeholder="اكتب سؤالك أو نتيجتك..." required style="margin-bottom:10px;resize:vertical"></textarea>
@@ -437,20 +469,23 @@ function vCommunity(){
   <div class="cats">${CATS.map(c=>`<button data-cat="${c}" class="${c===cat?'on':''}">${c}</button>`).join('')}</div>
   ${list.map(p=>`<article class="card post"><div class="hd"><span class="av">${esc(p.a[0])}</span><span><b>${esc(p.a)}</b>${p.admin?' <span class="chip">صاحبة المجتمع</span>':''}<br><small>${esc(p.ago)} · ${esc(p.cat)}${p.pin?' · مثبّت':''}</small></span></div>
   <h3>${esc(p.t)}</h3><p>${esc(p.b)}</p>
-  <div class="acts"><button data-like="${p.id}" class="${liked.has(p.id)?'on':''}">${I.heart}${AR(p.l+(liked.has(p.id)?1:0))}</button><button data-open="${p.id}">${I.msg}${AR(p.cm.length)}</button></div>
+  <div class="acts"><button data-like="${p.id}" class="${liked.has(p.id)?'on':''}">${I.heart}${AR(p.l)}</button><button data-open="${p.id}">${I.msg}${AR(p.n)}</button></div>
   ${G('open',null)===p.id?`<div class="cm">${p.cm.map(([a,t])=>`<p><b>${esc(a)}:</b> ${esc(t)}</p>`).join('')}<form class="ask" data-cm="${p.id}"><input class="inp" name="q" placeholder="اكتب تعليق..."><button class="btn p sm">علّق</button></form></div>`:''}
   </article>`).join('')}
-  <p class="sample">منشورات المجتمع هنا أمثلة للعرض.</p>
+  ${list.length?'':'<p class="mut">ما فيه منشورات للحين. كن أول واحد يكتب.</p>'}
  </div><aside><section class="card" style="margin-bottom:16px"><h2 style="font-size:17px;margin-bottom:8px">لوحة الصدارة</h2><ul class="lb" style="list-style:none;padding:0;margin:0">${lb.map(([n,s],i)=>`<li><span>${AR(i+1)}. ${esc(n)}</span><b class="lt">${AR(s)}</b></li>`).join('')}</ul><p class="mut" style="font-size:13px;margin-top:8px">تجمع نقاط من المنشورات والتعليقات وأيام التحدي.</p></section>
  <section class="card"><h2 style="font-size:17px;margin-bottom:6px">قواعد المجتمع</h2><p class="mut" style="font-size:14px">شارك تجربتك بصدق، ساعد غيرك، وبدون إعلانات أو روابط بيع.</p></section></aside></div>`);
 }
 function wireCommunity(){
  const f=$('#newPost');if(!f)return;
- f.onsubmit=e=>{e.preventDefault();const posts=G('posts',SEED);posts.unshift({id:'u'+Date.now(),a:me().name,cat:f.c.value,t:f.t.value,b:f.b.value,l:0,cm:[],ago:'الحين'});P('posts',posts);P('pts',G('pts',0)+5);render();toast('انتشر منشورك')};
+ f.onsubmit=async e=>{e.preventDefault();const bt=f.querySelector('button');bt.disabled=true;const {error}=await SB.from('posts').insert({cat:f.c.value,title:f.t.value.trim().slice(0,200),body:f.b.value.trim().slice(0,5000)});bt.disabled=false;
+  if(error){toast('ما انتشر، جرّب مرة ثانية');return}await loadFeed();P('pts',G('pts',0)+5);render();toast('انتشر منشورك')};
  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{P('cat',b.dataset.cat);render()});
- document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const s=new Set(G('liked',[]));const id=b.dataset.like;s.has(id)?s.delete(id):s.add(id);P('liked',[...s]);render()});
- document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{P('open',G('open',null)===b.dataset.open?null:b.dataset.open);render()});
- document.querySelectorAll('[data-cm]').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const v=fm.q.value.trim();if(!v)return;const posts=G('posts',SEED);posts.find(p=>p.id===fm.dataset.cm).cm.push([me().name,v]);P('posts',posts);P('pts',G('pts',0)+2);render()});
+ document.querySelectorAll('[data-like]').forEach(b=>b.onclick=async()=>{const id=b.dataset.like;const on=mem.liked.has(id);
+  const q=on?SB.from('likes').delete().eq('post_id',+id).eq('user_id',(await SB.auth.getUser()).data.user.id):SB.from('likes').insert({post_id:+id});await q;await loadFeed();render()});
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const id=b.dataset.open;if(G('open',null)===id){P('open',null);render();return}await loadCm(id);P('open',id);render()});
+ document.querySelectorAll('[data-cm]').forEach(fm=>fm.onsubmit=async e=>{e.preventDefault();const v=fm.q.value.trim();if(!v)return;const id=fm.dataset.cm;
+  const {error}=await SB.from('comments').insert({post_id:+id,body:v.slice(0,2000)});if(error){toast('ما انرسل تعليقك، جرّب مرة ثانية');return}await loadCm(id);await loadFeed();P('pts',G('pts',0)+2);render()});
 }
 
 /* 7-day challenge */
@@ -462,7 +497,7 @@ function vChallenge(){
  <div class="days">${c.lessons.map(l=>{const d=ch[l.n];return `<div class="card day ${d?'done':''}"><div class="top"><span class="num">${AR(l.n)}</span>${d?`<span class="chip lt">${I.check}خلّصته</span>`:''}</div><b>${esc(l.t.split(': ')[1])}</b><a class="lt" style="font-size:14px" href="#lesson-challenge-${l.n}">شوف درس اليوم</a>
  ${d?`<p class="mut" style="font-size:13px;overflow-wrap:anywhere">${esc(d)}</p>`:`<form data-day="${l.n}" class="ask"><input class="inp" name="q" placeholder="رابط أو وصف اللي بنيته"><button class="btn p sm">سلّم</button></form>`}</div>`}).join('')}</div>`);
 }
-function wireChallenge(){document.querySelectorAll('[data-day]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.q.value.trim();if(!v){toast('اكتب رابط أو وصف اللي بنيته');return}const ch=G('ch',{});ch[f.dataset.day]=v;P('ch',ch);P('pts',G('pts',0)+10);markDone('challenge',+f.dataset.day);render();toast(chDone()===7?'خلّصت التحدي كامل، مبروك!':'سجّلنا يومك')})}
+function wireChallenge(){document.querySelectorAll('[data-day]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.q.value.trim();if(!v){toast('اكتب رابط أو وصف اللي بنيته');return}const ch=G('ch',{});ch[f.dataset.day]=v;P('ch',ch);P('pts',G('pts',0)+10);SB.from('challenge').upsert({day:+f.dataset.day,note:v.slice(0,2000)}).then(()=>{});markDone('challenge',+f.dataset.day);render();toast(chDone()===7?'خلّصت التحدي كامل، مبروك!':'سجّلنا يومك')})}
 /* news */
 function vNews(){
  return shell('news',`<header class="ph"><p style="margin:0 0 4px">أول ما ينزل الخبر... يوصلك هنا.</p><h1>أخبار الذكاء الاصطناعي</h1><p>في فيديو قصير يشرح لك وش يتغير في شغلك.</p></header>
@@ -521,20 +556,29 @@ function vJoin(login){
 }
 function wireJoin(login){
  const J=G('J',{step:1});
- $('#f1')&&($('#f1').onsubmit=e=>{e.preventDefault();delete mem.lerr;const f=e.target;const email=f.e.value.trim().toLowerCase();
-  if(login){const u=G('acct',null)||me();if(!u||u.email!==email){toast('ما لقينا اشتراك بهذا الإيميل');return}}
-  const code=api.sendCode(email);P('J',{step:2,name:f.n?f.n.value.trim():(G('acct',null)||me())?.name,email,login:!!login});render();toast('نسخة العرض: الكود هو '+code)});
+ const busy=(b,on)=>{if(b){b.disabled=on;b.style.opacity=on?.6:1}};
+ $('#f1')&&($('#f1').onsubmit=async e=>{e.preventDefault();delete mem.lerr;const f=e.target;const email=f.e.value.trim().toLowerCase();const name=f.n?f.n.value.trim():'';
+  const bt=f.querySelector('button');busy(bt,true);const r=await api.sendCode(email,name,login);busy(bt,false);
+  if(r==='nouser'){toast('ما لقينا اشتراك بهذا الإيميل');return}
+  if(r==='rate'){toast('طلبت كود كثير، انتظر دقيقة وجرّب');return}
+  if(r!=='ok'){toast('صار خطأ في الإرسال، جرّب مرة ثانية');return}
+  P('J',{step:2,name,email,login:!!login});render();toast('أرسلنا الكود لإيميلك')});
  const cis=[...document.querySelectorAll('[data-ci]')];
  cis.forEach((c,i)=>{c.oninput=()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&cis[i+1])cis[i+1].focus()};c.onkeydown=e=>{if(e.key==='Backspace'&&!c.value&&cis[i-1])cis[i-1].focus()};
   c.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(t.length===6){e.preventDefault();cis.forEach((x,j)=>x.value=t[j]);cis[5].focus()}}});
  cis[0]&&cis[0].focus();
- $('#f2')&&($('#f2').onsubmit=e=>{e.preventDefault();const r=api.verify(J.email,cis.map(c=>c.value).join(''));
-  const err=m=>{const e=$('#cerr');e.textContent=m;e.hidden=false};
-  if(r!=='ok'){err({bad:'الكود غلط، شيّك عليه',expired:'الكود انتهى، اطلب كود جديد',nocode:'اطلب كود جديد'}[r]);return}
-  if(addDev()==='full'){mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا.';S.del('J');delete mem.J;render();return}
-  P('user',{name:J.name,email:J.email});P('acct',{name:J.name,email:J.email});if(J.login&&subscribed()){S.del('J');delete mem.J;location.hash='courses';render();return}P('J',{...J,step:3});render()});
- $('#again')&&($('#again').onclick=()=>toast('نسخة العرض: الكود هو '+api.sendCode(J.email)));
- $('#pay')&&($('#pay').onclick=()=>{api.pay();S.del('J');delete mem.J;location.hash='thanks';render()});
+ $('#f2')&&($('#f2').onsubmit=async e=>{e.preventDefault();const bt=e.target.querySelector('button');busy(bt,true);
+  const err=m=>{busy(bt,false);const x=$('#cerr');x.textContent=m;x.hidden=false};
+  const r=await api.verify(J.email,cis.map(c=>c.value).join(''));
+  if(r!=='ok'){err({bad:'الكود غلط، شيّك عليه',expired:'الكود انتهى، اطلب كود جديد'}[r]);return}
+  if(J.name)await SB.from('profiles').update({name:J.name}).eq('email',J.email);
+  const d=await addDev();
+  if(d==='full'){await SB.auth.signOut();await sync();mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا.';S.del('J');delete mem.J;location.hash='login';render();return}
+  await sync();
+  if(subscribed()){S.del('J');delete mem.J;location.hash='courses';render();return}
+  P('J',{...J,step:3});location.hash='join';render()});
+ $('#again')&&($('#again').onclick=async()=>{const r=await api.sendCode(J.email,J.name,J.login);toast(r==='ok'?'أرسلنا كود جديد':r==='rate'?'انتظر دقيقة وجرّب':'صار خطأ، جرّب مرة ثانية')});
+ $('#pay')&&($('#pay').onclick=()=>{api.pay()});
 }
 function vThanks(){const sb=sub();const link=location.href.split('#')[0];const os=G('os','iphone');
  const dt=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
@@ -653,15 +697,16 @@ function render(){
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast('تم النسخ، الصقه في Claude حقك'),()=>toast('ما قدرت أنسخ، حدده وانسخه'))});
  document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>toast('التحميل يشتغل بعد ربط السيرفر'));
  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{P('theme',b.dataset.th);render()});
- document.querySelectorAll('[data-rmdev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rmdev;if(id===devId()){$('#out').click();return}rmDev(id);render();toast('طلعنا من الجهاز')});
- $('#out')&&($('#out').onclick=()=>{rmDev(devId());S.del('user');delete mem.user;location.hash='login'});
- $('#renew')&&($('#renew').onclick=()=>{api.pay();render();toast('تجدد اشتراكك سنة')});
+ document.querySelectorAll('[data-rmdev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rmdev;if(id===devId()){$('#out').click();return}rmDev(id).then(()=>{render();toast('طلعنا من الجهاز')})});
+ $('#out')&&($('#out').onclick=async()=>{await rmDev(devId());await SB.auth.signOut();await sync();location.hash='login';render()});
+ $('#renew')&&($('#renew').onclick=()=>api.pay());
  runOrb();
  v==='lesson'?wirePlayer(a,+b):wirePlayer();
  $('#doneBtn')&&($('#doneBtn').onclick=()=>{const c=C(a),n=+b;markDone(a,n);P('pts',G('pts',0)+1);const nx=c.lessons[n];location.hash=nx?`lesson-${a}-${nx.n}`:`course-${a}`;if(!nx)toast('خلّصت الدورة')});
  if(h!==lastH)window.scrollTo(0,0);lastH=h;
 }
-addEventListener('hashchange',render);document.addEventListener('click',e=>{const bp=$('#bellPanel');if(bp&&!bp.hidden&&!bp.contains(e.target))bp.hidden=true});render();
+addEventListener('hashchange',render);document.addEventListener('click',e=>{const bp=$('#bellPanel');if(bp&&!bp.hidden&&!bp.contains(e.target))bp.hidden=true});
+sync().then(ok=>{if(ok)SB.rpc('register_device',{p_device:devId(),p_label:devLabel()}).then(({data})=>{if(data==='full'){SB.auth.signOut().then(sync).then(()=>{mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا.';location.hash='login';render()})}})}).finally(render);
 }
 </script>
 </body>
