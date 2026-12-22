@@ -1,6 +1,6 @@
 #!/bin/bash
 # يجمع الإطارات مع الصوت وموسيقى هادية تحت الكلام. usage: encode.sh WORKDIR OUT.mp4
-WD=$(cd "$1"&&pwd); OUT="$2"; A=$(cd "$(dirname "$0")/../assets"&&pwd); cd "$WD"
+WD=$(cd "$1"&&pwd); OUT="$(cd "$(dirname "$2")"&&pwd)/$(basename "$2")"; A=$(cd "$(dirname "$0")/../assets"&&pwd); cd "$WD"
 python3 - <<'PY'
 import json
 d=json.load(open('ts.json'));ts=sorted(t-d['t0'] for t in d['ts'])
