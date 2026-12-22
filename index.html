@@ -75,6 +75,8 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .card{border:1px solid var(--line);padding:var(--s6);display:grid;gap:var(--s3);align-content:start}
 .card .n{color:var(--ink-3)}
 .card p{font-size:15px;line-height:1.7;color:var(--ink-2)}
+.card.prod{color:inherit;text-decoration:none;transition:border-color .2s}.card.prod:hover{border-color:var(--ink)}.card.prod .pl{display:flex;align-items:center;gap:var(--s3)}.card.prod .pl img{border-radius:12px;flex:none}.card.prod .go{font-weight:700;font-size:15px}
+
 .steps{background:var(--paper-2)}
 .step{display:grid;gap:var(--s3);align-content:start}
 .step .n{color:var(--ink-3)}
@@ -321,6 +323,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
     <nav>
       <a href="#what">وش نأتمت</a>
       <a href="#stories">قصص عملاء</a>
+      <a href="#products">منتجاتنا</a>
       <a href="#faq">أسئلة</a>
       <a href="pricing.html">الأسعار</a>
       <button type="button" class="lang" data-lang-toggle lang="en">EN</button>
@@ -336,6 +339,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
     <nav>
       <a href="#what">وش نأتمت</a>
       <a href="#stories">قصص عملاء</a>
+      <a href="#products">منتجاتنا</a>
       <a href="#faq">أسئلة</a>
       <a href="pricing.html">الأسعار</a>
       <button type="button" class="lang" data-lang-toggle lang="en">EN</button>
@@ -446,9 +450,20 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
   </div>
 </section>
 
+<section id="products">
+  <div class="wrap">
+    <span class="eyebrow mono">06 · منتجاتنا</span>
+    <h2>منتجات جاهزة تشتغل من أول يوم</h2>
+    <p class="sub">أنظمة بنيناها لمشاكل يومية متكررة، تشترك فيها وتبدأ على طول.</p>
+    <div class="grid2">
+      <a class="card prod" href="https://ranna.highlink.tech/" target="_blank" rel="noopener"><span class="n mono">منتج · 01</span><span class="pl"><img src="ranna-icon.png" alt="" width="48" height="48"><h3>رنّة: بديل البيجر للكافيهات والمطاعم</h3></span><p>العميل يمسح الكود ويتابع طلبه من جواله، ولما يجهز يرن جواله وينطق رقم طلبه. بدون أجهزة بيجر تضيع، وبدون تطبيق ينزّله أحد، ومتوافقة مع جميع أنظمة الكاشير. من 599 ريال للفرع بالسنة.</p><span class="go">زور موقع رنّة ←</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
-    <span class="eyebrow mono">06 · أسئلة</span>
+    <span class="eyebrow mono">07 · أسئلة</span>
     <h2>أسئلة تسألها قبل ما تتواصل</h2>
     <div class="faq">
       <details><summary>جربت أدوات ذكاء اصطناعي قبل وما نفعت. ليش هذي تختلف؟</summary><p>لأن المشكلة غالبًا ما كانت الأداة، كانت إنها انبنت على مهمة ما تستحق، أو انسلّمت وانتُركت. نبدأ بتشخيص يقول لك وش يستحق فعلًا، ونبقى معك شهرًا بعد التشغيل.</p></details>
@@ -465,7 +480,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
   <div class="wrap">
     <div class="inner">
       <div>
-        <span class="eyebrow mono">07 · ابدأ</span>
+        <span class="eyebrow mono">08 · ابدأ</span>
         <h2>التشخيص <span class="grad">مجاني</span>. التقرير خلال 48 ساعة.</h2>
         <p>اكتب اسم نشاطك ورقمك، ونتواصل معك على الواتساب نفسه اللي بنأتمته.</p>
       </div>
@@ -604,7 +619,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 (function(){
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var root=document.documentElement;root.classList.add('js');
-  var els=document.querySelectorAll('.trust .t,.tools span,section:not(.hero) .eyebrow,.statement .rule,.statement .big,section:not(.hero) h2,section:not(.hero) .sub,#what .card,#how .step,#stories .story,#after li,#built .card,#faq details,#contact .inner > *:not(.done)');
+  var els=document.querySelectorAll('.trust .t,.tools span,section:not(.hero) .eyebrow,.statement .rule,.statement .big,section:not(.hero) h2,section:not(.hero) .sub,#what .card,#how .step,#stories .story,#after li,#built .card,#products .card,#faq details,#contact .inner > *:not(.done)');
   Array.prototype.forEach.call(els,function(el){
     el.classList.add('rv');
     var i=Array.prototype.indexOf.call(el.parentElement.children,el);
@@ -650,6 +665,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
     ['a[href="#"][aria-label]',['Highlink','Highlink'],'aria-label'],
     ['nav a[href="#what"]',['What we automate','What we automate']],
     ['nav a[href="#stories"]',['Client stories','Client stories']],
+    ['nav a[href="#products"]',['Products','Products']],
     ['nav a[href="#faq"]',['FAQ','FAQ']],
     ['.bar nav .btn',['Book the free diagnosis']],
     ['.hero nav .btn',['Contact']],
@@ -658,7 +674,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
     ['.hero .lead',['We diagnose your daily work, pick what is actually worth automating, then build it, run it, and monitor it for the first month. The first diagnosis is free.']],
     ['.hero .row .btn',['Book the free diagnosis','See what we built for others']],
     ['.trust .t',['We build on the tools you already use']],
-    ['.eyebrow',['01 · Services','02 · Process','03 · Results','04 · Handover','05 · In-house','06 · Questions','07 · Start']],
+    ['.eyebrow',['01 · Services','02 · Process','03 · Results','04 · Handover','05 · In-house','06 · Products','07 · Questions','08 · Start']],
 
     ['#what h2',['What we automate for you']],
     ['#what .sub',['We don’t sell “solutions”. We take the tasks that repeat every day and make them run on their own.']],
@@ -709,6 +725,13 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
     ['#built .card p',[
       'The customer answers a few short questions and gets an Arabic diagnosis report as a PDF in their inbox within minutes — with no involvement from us. The same page you came from.',
       'The week’s sales and expenses are pulled from their sources into a ready report every week, which the salon owner reads in two minutes instead of an hour of bookkeeping.']],
+
+    ['#products h2',['Ready-made products that work from day one']],
+    ['#products .sub',['Systems we built for everyday problems. Subscribe and start right away.']],
+    ['#products .card .n',['Product · 01']],
+    ['#products .card h3',['Ranna: the pager replacement for cafés and restaurants']],
+    ['#products .card p',['The customer scans a code and follows their order on their phone. When it is ready, the phone rings and reads out the order number. No pagers to lose, no app to install, and it works with any POS system. From 599 SAR per branch per year.']],
+    ['#products .go',['Visit Ranna']],
 
     ['#faq h2',['Questions to ask before you reach out']],
     ['#faq summary',[
