@@ -576,6 +576,7 @@ function wireJoin(login){
   if(d==='full'){await SB.auth.signOut();await sync();mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا.';S.del('J');delete mem.J;location.hash='login';render();return}
   await sync();
   if(subscribed()){S.del('J');delete mem.J;location.hash='courses';render();return}
+  if(J.login){S.del('J');delete mem.J;mem.lerr='دخلت بإيميل '+J.email+'، بس ما عليه اشتراك فعّال. اشترك من «ما عندك اشتراك؟ اشترك» تحت.';location.hash='login';render();return}
   P('J',{...J,step:3});location.hash='join';render()});
  $('#again')&&($('#again').onclick=async()=>{const r=await api.sendCode(J.email,J.name,J.login);toast(r==='ok'?'أرسلنا كود جديد':r==='rate'?'انتظر دقيقة وجرّب':'صار خطأ، جرّب مرة ثانية')});
  $('#pay')&&($('#pay').onclick=()=>{api.pay()});
