@@ -324,11 +324,12 @@ const rmDev=id=>P('devs',devs().filter(x=>x.id!==id));
 const me=()=>G('user',null);const sub=()=>G('sub',null);const subscribed=()=>{const s=sub();return !!s&&s.until>Date.now()};
 const done=id=>new Set(G('done.'+id,[]));const markDone=(id,n)=>{const d=done(id);d.add(n);P('done.'+id,[...d])};
 const prog=c=>{const d=done(c.id);const k=c.lessons.filter(l=>d.has(l.n)).length;return{k,t:c.lessons.length,p:Math.round(k/c.lessons.length*100)}};
+const soon=c=>!c.lessons.some(l=>l.v);
 const unlocked=c=>{if(!c.lockDays)return true;const s=sub();return s&&Date.now()-s.start>=c.lockDays*864e5};
 const daysLeft=c=>{const s=sub();return Math.max(0,Math.ceil(c.lockDays-(Date.now()-(s?.start||Date.now()))/864e5))};
 
 /* ---------- pieces ---------- */
-const thumb=c=>`<div class="thumb">${unlocked(c)?'':`<span class="lock">${I.lock}يفتح بعد ${AR(daysLeft(c))} يوم</span>`}<b>${esc(c.en)}</b><em>${esc(c.title)}</em><small>Monetify by Nuha</small></div>`;
+const thumb=c=>`<div class="thumb">${soon(c)?`<span class="lock">قريبًا</span>`:unlocked(c)?'':`<span class="lock">${I.lock}يفتح بعد ${AR(daysLeft(c))} يوم</span>`}<b>${esc(c.en)}</b><em>${esc(c.title)}</em><small>Monetify by Nuha</small></div>`;
 const NAV=[['courses','دوراتي',I.home],['assistant','المساعد',I.bot],['community','المجتمع',I.users],['challenge','التحدي',I.flag],['tools','المهارات والأدوات',I.tool],['store','المتجر',I.bag],['news','الأخبار',I.news],['account','حسابي',I.user]];
 const TABS=[['courses','دوراتي'],['assistant','المساعد'],['community','المجتمع'],['tools','المهارات'],['news','الأخبار']];
 const unread=()=>NOTIFS.filter(n=>!G('seen',[]).includes(n.id)).length;
@@ -358,7 +359,7 @@ function vCourses(){
  <div class="strip"><a class="card" href="#challenge">${I.flag}<span><b>تحدي ٧ أيام</b><small>${AR(chDone())} من ٧ أيام</small></span></a><a class="card" href="#community">${I.users}<span><b>المجتمع</b><small>اسأل وشارك نتايجك</small></span></a><a class="card" href="#news">${I.news}<span><b>الأخبار</b><small>جديد الذكاء الاصطناعي بالفيديو</small></span></a></div>
  <div class="fhead"><h2 class="sec" style="margin:0">كل دوراتك</h2><div class="lvs">${LVS.map(l=>`<button data-lv="${l}" class="${l===lf?'on':''}">${l}</button>`).join('')}</div></div>
  <div class="grid" id="cgrid">${gridHTML()}</div>
- <p class="sample">عناوين الدروس مبدئية من خطة الكورس، وتتعدل من بيانات المنصة.</p>`);
+`);
 }
 function gridHTML(){const q=(mem.cq||'').trim();const lf=G('lvf','الكل');
  const list=COURSES.filter(c=>(lf==='الكل'||lvKey(c)===lf)&&(!q||(c.title+' '+c.blurb+' '+c.en+' '+c.lessons.map(l=>l.t).join(' ')).toLowerCase().includes(q.toLowerCase())));
@@ -370,13 +371,13 @@ function vCourse(id){
  return shell('courses',`<a class="btn sm g" href="#courses">${I.prev}دوراتي</a>
  <section class="ctop" style="margin-top:16px"><div><h1 style="font-size:clamp(28px,4vw,40px);font-weight:800">${esc(c.title)}</h1><p class="mut" style="margin-top:8px">${esc(c.blurb)}</p>
  <div class="facts"><span class="chip">${esc(c.lv)}</span><span class="chip">${lessonsN(c.lessons.length)}</span><span class="chip">${I.clock}${mins(c.sec)}</span></div>
- ${open?`<div class="bar" style="max-width:420px;margin-bottom:16px"><i style="width:${p.p}%"></i></div><a class="btn p" href="#lesson-${c.id}-${(nx||c.lessons[0]).n}">${I.play}${p.k===0?'ابدأ الدورة':nx?'كمّل: درس '+AR(nx.n):'شاهدها من جديد'}</a>${c.challenge?` <a class="btn g" href="#challenge">${I.flag}متتبع التحدي</a>`:''}`
+ ${soon(c)?`<p class="chip lt" style="display:inline-flex">دروس هذي الدورة تنزل قريبًا</p>`:open?`<div class="bar" style="max-width:420px;margin-bottom:16px"><i style="width:${p.p}%"></i></div><a class="btn p" href="#lesson-${c.id}-${(nx||c.lessons[0]).n}">${I.play}${p.k===0?'ابدأ الدورة':nx?'كمّل: درس '+AR(nx.n):'شاهدها من جديد'}</a>${c.challenge?` <a class="btn g" href="#challenge">${I.flag}متتبع التحدي</a>`:''}`
  :`<div class="card" style="max-width:460px"><b>${I.lock} هذا المسار يفتح لك بعد ${AR(daysLeft(c))} يوم</b><p class="mut" style="margin-top:6px">اللي يشتغل عليه يطلع مرتاح في شغله كله، فكمّل شهرك الأول وجهّز نفسك له.</p></div>`}</div>${thumb(c)}</section>
  ${c.phases.map(ph=>`<div class="phase"><h3>${esc(ph.t)}</h3>${ph.ls.map(n=>{const l=c.lessons[n-1];return open?`<a class="ls ${d.has(n)?'d':''}" href="#lesson-${c.id}-${n}"><span class="n">${d.has(n)?I.check:AR(n)}</span><span class="t">${esc(l.t)}</span><small>${mins(l.sec)}</small></a>`:`<div class="ls"><span class="n">${I.lock}</span><span class="t">${esc(l.t)}</span><small>${mins(l.sec)}</small></div>`}).join('')}</div>`).join('')}`);
 }
 
 function vLesson(id,n){
- const c=C(id);n=+n;const l=c&&c.lessons[n-1];if(!l||!unlocked(c))return vCourse(id);
+ const c=C(id);n=+n;const l=c&&c.lessons[n-1];if(!l||!unlocked(c)||!l.v)return vCourse(id);
  P('last',{c:id,n});const d=done(id);const nx=c.lessons[n];const pv=c.lessons[n-2];
  const prompt=`أبغاك تساعدني أطبق درس «${l.t}» على مشروعي.\nمشروعي هو: ...\nابدأ بسؤالي عن اللي تحتاجه، وبعدها نفذ معي خطوة خطوة.`;
  return shell('courses',`<div class="lnav" style="margin-top:0"><a class="btn sm g" href="#course-${id}">${I.prev}${esc(c.title)}</a><span class="chip">درس ${AR(n)} من ${AR(c.lessons.length)}</span></div>
@@ -526,7 +527,7 @@ function vJoin(login){
  :`<h1 style="font-size:30px;font-weight:800;margin:10px 0 6px">اشترك في مونتفاي</h1><div class="price"><b>١٩٩</b><span class="mut">ريال بالسنة · سعر الإطلاق</span></div><p class="mut" style="font-size:14px">يزيد السعر بعد ما يكتمل المجتمع ١٠٠ عضو، وتبقى على سعرك.</p><ul class="perks">${perks.map(p=>`<li>${p}</li>`).join('')}</ul>`}
  ${step(1,login?'إيميلك':'بياناتك',`<form id="f1">${login&&mem.lerr?`<p class="err" role="alert" style="margin:0 0 12px">${esc(mem.lerr)}</p>`:''}${login?'':`<label class="field"><span>اسمك</span><input class="inp" name="n" autocomplete="name" value="${esc(J.name||'')}" required></label>`}<label class="field"><span>إيميلك</span><input class="inp" name="e" type="email" dir="ltr" autocomplete="email" value="${esc(J.email||'')}" required></label><button class="btn p" style="width:100%">${login?'أرسل الكود':'تسجيل'}</button></form>`)}
  ${step(2,'الكود اللي وصلك على الإيميل',`<form id="f2"><p class="mut" style="font-size:14px;margin-bottom:10px">أرسلناه لـ <b dir="ltr">${esc(J.email||'')}</b>. ما لقيته؟ شيّك البريد غير المرغوب.</p><div class="code">${[0,1,2,3,4,5].map(i=>`<input class="inp" inputmode="numeric" maxlength="1" data-ci="${i}" aria-label="رقم ${i+1}">`).join('')}</div><p class="err" id="cerr" role="alert" hidden></p><button class="btn p" style="width:100%;margin-top:12px">تأكيد</button><button type="button" class="btn g sm" id="again" style="margin-top:8px">أرسل الكود مرة ثانية</button></form>`)}
- ${login?'':step(3,'الدفع',`<p class="mut" style="margin-bottom:12px">مدى، Apple Pay، فيزا وماستركارد. تدخل المنصة على طول بعد الدفع.</p><button class="btn p" id="pay" style="width:100%">ادفع ١٩٩ ريال</button><p class="sample">في نسخة العرض الدفع وهمي، وبعد الربط ينفتح رابط بوابة الدفع.</p>`)}
+ ${login?'':step(3,'الدفع',`<p class="mut" style="margin-bottom:12px">مدى، Apple Pay، فيزا وماستركارد. تدخل المنصة على طول بعد الدفع.</p><button class="btn p" id="pay" style="width:100%">ادفع ١٩٩ ريال</button><p class="mut" style="font-size:13px;margin-top:10px">بالدفع توافق على <a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.</p><p class="sample">في نسخة العرض الدفع وهمي، وبعد الربط ينفتح رابط بوابة الدفع.</p>`)}
  <a class="card tyc tlr help" href="mailto:info@highlink.tech?subject=${encodeURIComponent('مشكلة في الدخول لمونتفاي')}"><span class="ic">${I.msg}</span><div><small class="mut">مشكلة في الإيميل أو الدخول؟</small><b>راسلنا على info@highlink.tech</b></div></a>
  <p style="text-align:center;margin-top:16px"><a class="mut" href="#home">الصفحة الرئيسية</a> · <a class="lt" href="#${login?'join':'login'}">${login?'ما عندك اشتراك؟ اشترك':'عندك اشتراك؟ ادخل'}</a></p></div>`;
 }
@@ -613,7 +614,7 @@ function vHome(){
  <section class="hp-sec" id="axes"><h2>المحاور الكاملة</h2><p class="mut">اضغط على أي دورة وتشوف دروسها كلها.</p>
  ${COURSES.map(c=>`<details class="ax" id="ax-${c.id}"><summary><b>${esc(c.title)}</b><span class="mut">${lessonsN(c.lessons.length)}</span></summary><ol>${c.lessons.map(l=>`<li>${esc(l.t)}</li>`).join('')}</ol></details>`).join('')}</section>
  <section class="hp-end"><h2>ابدأ اليوم، وبعد شهر شوف وين صرت</h2>${cta}</section>
- <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><a href="#login">عندك اشتراك؟ ادخل</a></footer></div>`;
+ <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://highlink.tech/monetify" target="_blank" rel="noopener">الأسعار وسياسة الاسترجاع</a><a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a><a href="https://highlink.tech/privacy.html" target="_blank" rel="noopener">الخصوصية</a><a href="#login">عندك اشتراك؟ ادخل</a></span></footer></div>`;
 }
 
 /* demo player: stands in for the Bunny video until lessons are uploaded */
