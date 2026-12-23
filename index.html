@@ -424,7 +424,7 @@ function chatBox(key,chips){
  <div class="msgs">${ms.map(m=>`<div class="m ${m.r}">${m.r==='a'?m.h:esc(m.h)}</div>`).join('')||''}</div>
  ${ms.length?'':`<div class="sugs">${chips.map(s=>`<button data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
  <form class="ask"><input class="inp" name="q" placeholder="اسأل عن أي شي..." autocomplete="off"><button class="btn p" aria-label="إرسال">${I.send}</button></form>
- <p class="sample">نسخة عرض: الردود الحقيقية من Claude بعد ربط السيرفر.</p></div>`;
+ </div>`;
 }
 const seekBtn=(t)=>`<button class="seek" data-seek="${t}">${I.play}شوفها في الفيديو <span>${mmss(t)}</span></button>`;
 function answer(q,key){
@@ -446,10 +446,24 @@ function answer(q,key){
 function wireChat(){
  document.querySelectorAll('.chat').forEach(box=>{
   const key=box.dataset.key;const f=box.querySelector('form');
-  const ask=q=>{q=q.trim();if(!q)return;const ms=G('chat.'+key,[]);ms.push({r:'u',h:q},{r:'a',h:answer(q,key)});P('chat.'+key,ms.slice(-30));render();setTimeout(()=>{const m=document.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight},0)};
+  const ask=async q=>{q=q.trim();if(!q||box.dataset.busy)return;box.dataset.busy=1;const ms=G('chat.'+key,[]);const hist=ms.slice(-6).map(m=>({r:m.r,h:m.r==='a'?m.h.replace(/<[^>]+>/g,' '):m.h}));
+   ms.push({r:'u',h:q},{r:'a',h:'<span class="mut">يكتب...</span>'});P('chat.'+key,ms.slice(-30));render();scrollChat();
+   let h;try{h=await askClaude(q,key,hist)}catch(e){h=answer(q,key)}
+   const ms2=G('chat.'+key,[]);ms2[ms2.length-1]={r:'a',h};P('chat.'+key,ms2.slice(-30));delete box.dataset.busy;render();scrollChat()};
   f.onsubmit=e=>{e.preventDefault();ask(f.q.value)};
   box.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>ask(b.dataset.sug));
  });
+}
+const scrollChat=()=>setTimeout(()=>{const m=document.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight},0);
+async function askClaude(q,key,hist){
+ const tok=(await SB.auth.getSession()).data.session?.access_token;if(!tok)throw 0;
+ const lk=key.startsWith('l:')?key.slice(2):'main';
+ const r=await fetch('https://n8n-38e4.srv1957870.hstgr.cloud/webhook/monetify-assistant',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({key:lk,t:lk==='main'?0:Math.round(PL.pos||0),q,hist})});
+ const j=await r.json();if(!j.text)throw 0;
+ const title=k=>{const [c,n]=k.split(/-(?=\d+$)/);const l=C(c)?.lessons[n-1];return l?l.t:k};
+ return esc(j.text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  .replace(/\[\[t:(\d+)\]\]/g,(m,t)=>lk==='main'?'':seekBtn(+t))
+  .replace(/\[\[l:([a-z0-9]+-\d+)\]\]/g,(m,k)=>`<a href="#lesson-${k}">${esc(title(k))}</a>`);
 }
 function vAssistant(){
  return shell('assistant',`<header class="ph"><h1>المساعد</h1><p>اسأله عن أي درس أو أي خطوة علقت فيها، ويوجهك للدرس اللي فيه الجواب.</p></header>
