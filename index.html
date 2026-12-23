@@ -168,6 +168,7 @@ main{padding:28px clamp(16px,3vw,40px) 110px;max-width:1240px;width:100%}
 </style>
 
 <style>
+.gcta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0}.gfree{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .hp{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}
 .hp-top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.hp-top nav{display:flex;gap:8px}.hp-top .brand{padding:0}
 .orb{position:relative;justify-self:center;width:min(440px,88vw);aspect-ratio:1/1}
@@ -466,7 +467,10 @@ function wireChat(){
   const key=box.dataset.key;const f=box.querySelector('form');
   const ask=async q=>{q=q.trim();if(!q||box.dataset.busy)return;box.dataset.busy=1;const ms=G('chat.'+key,[]);const hist=ms.slice(-6).map(m=>({r:m.r,h:m.r==='a'?m.h.replace(/<[^>]+>/g,' '):m.h}));
    ms.push({r:'u',h:q},{r:'a',h:'<span class="mut">يكتب...</span>'});P('chat.'+key,ms.slice(-30));render();scrollChat();
-   let h;try{h=await askClaude(q,key,hist)}catch(e){h=answer(q,key)}
+   let h;const guest=!(me()&&subscribed());const gq=G('gq',0);
+   if(guest&&gq>=GQ_MAX)h='خلصت أسئلتك المجانية. المساعد كامل، مع كل الدروس، داخل المنصة. <a href="#join">اشترك الحين</a> ومعك ضمان استرجاع ١٥ يوم.';
+   else if(guest){P('gq',gq+1);h=answer(q,key)}
+   else{try{h=await askClaude(q,key,hist)}catch(e){h=answer(q,key)}}
    const ms2=G('chat.'+key,[]);ms2[ms2.length-1]={r:'a',h};P('chat.'+key,ms2.slice(-30));delete box.dataset.busy;render();scrollChat()};
   f.onsubmit=e=>{e.preventDefault();ask(f.q.value)};
   box.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>ask(b.dataset.sug));
@@ -686,6 +690,39 @@ function runOrb(){
 }
 
 /* public home (sales page) */
+/* ---------- guest: free preview lessons ---------- */
+const FREE_N=2;
+const isFree=(c,n)=>c&&!c.lockDays&&n<=FREE_N&&!!(c.lessons[n-1]||{}).v;
+const GQ_MAX=3;
+function gshell(body){
+ return `<div class="hp"><header class="hp-top"><a class="brand" href="#home"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a><nav><a class="btn sm g" href="#login">ادخل</a><a class="btn sm p" href="#join">اشترك</a></nav></header>${body}
+ <section class="card gcta"><div><b>عجبك الدرس؟ باقي الدورة والدورات كلها داخل المنصة.</b><p class="mut">١٩٩ ريال بالسنة · ضمان استرجاع كامل خلال ١٥ يوم</p></div><a class="btn p" href="#join">اشترك الحين</a></section>
+ <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><a href="#home">ارجع للصفحة الرئيسية</a></footer></div>`;
+}
+function vGCourse(id){
+ const c=C(id);if(!c)return vHome();
+ return gshell(`<a class="btn sm g" href="#home">${I.prev}الرئيسية</a>
+ <section class="ctop" style="margin-top:16px"><div><h1 style="font-size:clamp(28px,4vw,40px);font-weight:800">${esc(c.title)}</h1><p class="mut" style="margin-top:8px">${esc(c.blurb)}</p>
+ <div class="facts"><span class="chip">${esc(c.lv)}</span><span class="chip">${lessonsN(c.lessons.length)}</span><span class="chip">${I.clock}${mins(c.sec)}</span></div>
+ ${isFree(c,1)?`<a class="btn p" href="#lesson-${c.id}-1">${I.play}شوف أول درسين مجانًا</a>`:c.lockDays?`<p class="chip lt" style="display:inline-flex">هذا المسار ينفتح للمشتركين في الشهر الثاني</p>`:`<p class="chip lt" style="display:inline-flex">دروس هذي الدورة تنزل قريبًا</p>`}</div>${thumb(c)}</section>
+ ${c.phases.map(ph=>`<div class="phase"><h3>${esc(ph.t)}</h3>${ph.ls.map(n=>{const l=c.lessons[n-1];return isFree(c,n)?`<a class="ls" href="#lesson-${c.id}-${n}"><span class="n">${AR(n)}</span><span class="t">${esc(l.t)} <span class="chip lt" style="font-size:12px;padding:2px 8px">مجاني</span></span><small>${mins(l.sec)}</small></a>`:`<div class="ls"><span class="n">${I.lock}</span><span class="t">${esc(l.t)}</span><small>${mins(l.sec)}</small></div>`}).join('')}</div>`).join('')}`);
+}
+function vGLesson(id,n){
+ const c=C(id);n=+n;if(!isFree(c,n))return vGCourse(id);const l=c.lessons[n-1];const nx=isFree(c,n+1)?n+1:0;
+ const X=(window.LX||{})[id+'-'+n];
+ return gshell(`<div class="lnav" style="margin-top:0"><a class="btn sm g" href="#course-${id}">${I.prev}${esc(c.title)}</a><span class="chip lt">درس مجاني ${AR(n)} من ${AR(FREE_N)}</span></div>
+ <div class="lw"><div>
+  <div class="vid real" id="vid" data-sec="${l.sec}">${l.b?`<iframe id="rv" src="https://iframe.mediadelivery.net/embed/847880/${l.b}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video id="rv" src="${l.v}" poster="${l.poster||''}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`}</div>
+  <div class="mo">${moments(l).map(([t,x])=>`<button class="seek" data-seek="${t}">${I.play}${esc(x)} <span>${mmss(t)}</span></button>`).join('')}</div>
+  <h1 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:18px 0 6px">${esc(l.t)}</h1><p class="mut">${esc(c.title)}</p>
+  <div class="lnav">${n>1?`<a class="btn g" href="#lesson-${id}-${n-1}">${I.prev}السابق</a>`:'<span></span>'}${nx?`<a class="btn p" href="#lesson-${id}-${nx}">الدرس المجاني الثاني${I.next}</a>`:`<a class="btn p" href="#join">كمّل الدورة، اشترك${I.next}</a>`}</div>
+  ${X?`<section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:14px">من الدرس</h2>
+   ${X.steps?`<ol class="steps" style="margin-bottom:14px">${X.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+   ${X.prompts?X.prompts.map(([h,v])=>`<div class="copy" style="margin-bottom:12px"><div class="ch"><span>${esc(h)}</span><button class="btn sm" data-copy="${esc(v)}">انسخ</button></div><div class="cb" style="white-space:pre-line">${esc(v)}</div></div>`).join(''):''}
+   ${X.notes?X.notes.map(t=>`<p class="mut" style="font-size:14px;margin-top:8px">💡 ${esc(t)}</p>`).join(''):''}</section>`:''}
+ </div>
+ <aside class="card"><p class="chip lt" style="display:inline-flex;margin-bottom:8px">جرّب المساعد: ${AR(GQ_MAX)} أسئلة مجانية</p>${chatBox('l:'+id+'-'+n,['لخّص لي الدرس','وين أنا الحين؟','علقت في خطوة'])}</aside></div>`);
+}
 function vHome(){
  const lv=c=>c.lv;const all=COURSES.filter(c=>!c.lockDays);
  const totalL=COURSES.reduce((a,c)=>a+c.lessons.length,0),totalH=Math.round(COURSES.reduce((a,c)=>a+c.sec,0)/3600);
@@ -694,9 +731,10 @@ function vHome(){
  <section class="hp-hero"><div><h1>خلّ الذكاء الاصطناعي<br><span class="lt">يبني لك دخل ثاني</span></h1>
  <p class="lead">تتعلم Claude من الصفر، وتبني بيدك أتمتة وإيجنت وموقع ومحتوى بهوية براندك، وتعرف كيف تبيعها. خطوة بخطوة، حتى لو ما عمرك فتحت Claude.</p>${cta}</div>
  ${orbHTML()}</section>
+ <section class="hp-sec"><div class="card gfree"><div><h2 style="margin:0 0 6px">جرّب قبل ما تشترك</h2><p class="mut">أول درسين من كل دورة مفتوحة لك مجانًا، بدون تسجيل. ومعها المساعد اللي يعرف وين واقف في الفيديو.</p></div><a class="btn p" href="#lesson-basics-1">${I.play}ابدأ أول درس مجاني</a></div></section>
  <section class="hp-pts">${[['دورات تكبر كل شهر','تنزل دورات جديدة على نفس اشتراكك بدون ما تدفع زيادة.'],['مجتمع ما تمشي فيه لحالك','تسأل وتشارك نتايجك، ونهى ترد عليك بنفسها.'],['تطبيق مو كلام','كل درس تحته خطوات وبرومبت جاهز تطبّقه على مشروعك.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</section>
  <section class="hp-sec"><h2>الدورات اللي بتاخذها</h2><p class="mut">${AR(COURSES.length)} دورة · ${AR(totalL)} درس · أكثر من ${AR(totalH)} ساعة، مشروحة من الصفر.</p>
- <div class="grid">${COURSES.map(c=>`<button class="card hc" data-goto="${c.id}"><div class="hc-t"><span class="chip">${esc(lv(c))}</span><span class="chip">${mins(c.sec)}</span>${c.lockDays?'<span class="chip">الشهر الثاني</span>':''}</div><h3>${esc(c.title)}</h3><p>${esc(c.blurb)}</p><small class="lt">${lessonsN(c.lessons.length)}</small></button>`).join('')}</div></section>
+ <div class="grid">${COURSES.map(c=>`<div class="card hc" role="button" tabindex="0" data-goto="${c.id}"><div class="hc-t"><span class="chip">${esc(lv(c))}</span><span class="chip">${mins(c.sec)}</span>${c.lockDays?'<span class="chip">الشهر الثاني</span>':''}</div><h3>${esc(c.title)}</h3><p>${esc(c.blurb)}</p><small class="lt">${lessonsN(c.lessons.length)}</small>${isFree(c,1)?`<a class="btn sm p" style="margin-top:10px" href="#course-${c.id}">${I.play}أول درسين مجانًا</a>`:''}</div>`).join('')}</div></section>
  <section class="hp-sec hp-more"><h2>وفوقها اللي ما تلقاه في أي منصة ثانية</h2><div class="grid">${[[I.flag,'تحدي ٧ أيام','كل يوم تبني نظام جديد بـClaude Code، وتطلع بسبعة أنظمة شغالة بيدك.'],[I.users,'مجتمع حي','أسئلتك ونتايجك في مكان واحد، ولوحة صدارة للي يشارك.'],[I.news,'أخبار الذكاء الاصطناعي','كل جديد يوصلك في فيديو قصير يشرح لك وش يتغير في شغلك.'],[I.tool,'كل سكيلاتي لك','السكيلز والقوالب اللي أشتغل فيها بنفسي، مجانية لك.']].map(([i,t,d])=>`<div class="card tl"><span class="ic">${i}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div></section>
  <section class="hp-sec"><h2>كيف تتفرج على دوراتك؟</h2><p class="mut">كل شي مسجّل، تبدأ متى ما تبي من جوالك أو كمبيوترك.</p>
  <ol class="hp-how">${[['اشترك وادخل بإيميلك','يوصلك كود على إيميلك وتدخل على طول، بدون كلمة مرور.'],['اختر الدورة اللي تبيها','كل دوراتك في صفحة وحدة، وتكمّل من وين ما وقفت.'],['ومعك مساعد يعرف الدرس','يعرف وين واقف في الفيديو، ويوديك للثانية اللي فيها جوابك.']].map(([t,d],i)=>`<li><span>${AR(i+1)}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol></section>
@@ -732,10 +770,11 @@ function setTheme(t){document.documentElement.dataset.theme=t}
 let lastH='';
 function render(){
  const h=(location.hash.slice(1)||'courses');const [v,a,b]=h.split('-');const app=$('#app');
- const ok=me()&&subscribed();const open=['home','join','login','thanks'];
+ const ok=me()&&subscribed();const open=['home','join','login','thanks','course','lesson'];
  if(!ok&&!open.includes(v)){location.replace('#'+(me()?'login':'home'));return}
  if(ok&&(v==='join'||v==='login'||v==='home')){location.replace('#courses');return}
- const V={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),skill:()=>vSkill(a),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount};
+ const V0={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),skill:()=>vSkill(a),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount};
+ const V=ok?V0:{...V0,course:()=>vGCourse(a),lesson:()=>vGLesson(a,b)};
  app.innerHTML=(V[v]||vCourses)();
  setTheme(G('theme','dark'));
  if(v==='join'||v==='login')wireJoin(v==='login');
