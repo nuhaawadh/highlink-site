@@ -274,10 +274,10 @@ const MOV={"1": [51, [[0, "وش هو الموشن؟"], [6, "موشن سوينا�
 const C=id=>COURSES.find(c=>c.id===id);
 
 const SKILLS=[
-{id:'wa',k:'محتوى',t:'محلل الموقع',d:'تعطيه رابط أي موقع، ويطلع لك تقرير بنفس الترتيب كل مرة وأهم خمس تحسينات.',idea:['Claude يقرا صفحة أي موقع من رابطها...','ويطلع تقرير ثابت: وش يبيع ولمين، العرض، الأسعار، أول انطباع، الثقة، وزر الشراء.','وفي الآخر أهم خمس تحسينات تسويها.','جرّبه على موقعك، أو على موقع منافسك.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات'],file:'skills/website-analyzer.zip',lesson:'skills-4'},
-{id:'funnel',k:'محتوى',t:'قمع المحتوى',d:'خطة محتوى تمشي المتابع من أول مرة يشوفك لين يشتري، مع جدول نشر ٤ أسابيع.',idea:['تقول له وش مشروعك ولمين...','ويقسم لك المحتوى على أعلى القمع (يعرفونك) ووسطه (يثقون فيك) وأسفله (يشترون).','ويرتبها لك في جدول نشر أربع أسابيع جاهز.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات'],file:'skills/content-funnel.zip',lesson:'content-1'},
-{id:'brand',k:'تصميم',t:'هوية البراند العربية',d:'تبني هوية بصرية عربية كاملة من الصفر بملفات جاهزة.',idea:['يسألك عن مشروعك وجمهورك...','ويبني لك القصة والتموضع، والشعار، والخطوط العربية، والألوان.','ويطلع لك دليل هوية تعطيه Claude في كل تصميم.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات'],file:'skills/arabic-brand-identity.zip',lesson:'design-5'},
-{id:'builder',k:'مهارات',t:'باني السكيلز',d:'يبني معك أي سكيل جديدة صح من أول مرة، ويراجع سكيلاتك الموجودة.',idea:['تقول له وش الشغلة اللي تكررها...','ويبني لك سكيل مرتبة على الطريقة الرسمية: الوصف والخطوات والأمثلة.','ويراجع أي سكيل عندك ويقول لك وش ينقصها.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات','يستخدم في اليوم الثالث من التحدي'],file:'skills/skill-builder.zip',lesson:'challenge-3'}];
+{id:'wa',k:'محتوى',t:'محلل الموقع',d:'تعطيه رابط أي موقع، ويطلع لك تقرير بنفس الترتيب كل مرة وأهم خمس تحسينات.',idea:['Claude يقرا صفحة أي موقع من رابطها...','ويطلع تقرير ثابت: وش يبيع ولمين، العرض، الأسعار، أول انطباع، الثقة، وزر الشراء.','وفي الآخر أهم خمس تحسينات تسويها.','جرّبه على موقعك، أو على موقع منافسك.'],need:['حساب Claude','ملف المهارة اللي تحت'],file:'skills/website-analyzer.zip',lesson:'skills-4'},
+{id:'funnel',k:'محتوى',t:'قمع المحتوى',d:'خطة محتوى تمشي المتابع من أول مرة يشوفك لين يشتري، مع جدول نشر ٤ أسابيع.',idea:['تقول له وش مشروعك ولمين...','ويقسم لك المحتوى على أعلى القمع (يعرفونك) ووسطه (يثقون فيك) وأسفله (يشترون).','ويرتبها لك في جدول نشر أربع أسابيع جاهز.'],need:['حساب Claude','ملف المهارة اللي تحت'],file:'skills/content-funnel.zip',lesson:'content-1'},
+{id:'brand',k:'تصميم',t:'هوية البراند العربية',d:'تبني هوية بصرية عربية كاملة من الصفر بملفات جاهزة.',idea:['يسألك عن مشروعك وجمهورك...','ويبني لك القصة والتموضع، والشعار، والخطوط العربية، والألوان.','ويطلع لك دليل هوية تعطيه Claude في كل تصميم.'],need:['حساب Claude','ملف المهارة اللي تحت'],file:'skills/arabic-brand-identity.zip',lesson:'design-5'},
+{id:'builder',k:'مهارات',t:'باني السكيلز',d:'يبني معك أي سكيل جديدة صح من أول مرة، ويراجع سكيلاتك الموجودة.',idea:['تقول له وش الشغلة اللي تكررها...','ويبني لك سكيل مرتبة على الطريقة الرسمية: الوصف والخطوات والأمثلة.','ويراجع أي سكيل عندك ويقول لك وش ينقصها.'],need:['حساب Claude','ملف المهارة اللي تحت','يستخدم في اليوم الثالث من التحدي'],file:'skills/skill-builder.zip',lesson:'challenge-3'}];
 const CFILES=[
 {t:'تعليمات نظام WAT',d:'ملف CLAUDE.md لمشروعك: ورك فلو، إيجنت، أدوات.',day:1,file:'challenge/agentic-claude-md.md'},
 {t:'تعليمات باني أتمتات n8n',d:'ملف CLAUDE.md يخلي Claude Code يبني أتمتاتك ويرفعها ويجربها.',day:4,file:'challenge/n8n-workflow-builder-CLAUDE.md'},
@@ -460,7 +460,7 @@ function wireChat(){
  });
 }
 const scrollChat=()=>setTimeout(()=>{const m=document.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight},0);
-const skq=(key,q)=>{if(!key.startsWith('s:'))return q;const k=SKILLS.find(x=>x.id===key.slice(2));return k?`(أنا في صفحة مهارة «${k.t}». فكرتها: ${k.idea.join(' ')} تحتاج: ${k.need.join('، ')}. التثبيت: في Claude من اسمك ثم Settings ثم Capabilities وفعّل Skills، بعدها Plugins ثم Add وارفع ملف zip زي ما هو.) `+q:q};
+const skq=(key,q)=>{if(!key.startsWith('s:'))return q;const k=SKILLS.find(x=>x.id===key.slice(2));return k?`(أنا في صفحة مهارة «${k.t}». فكرتها: ${k.idea.join(' ')} تحتاج: ${k.need.join('، ')}. التثبيت: في Claude من القائمة الجانبية Plugins ثم Add وارفع ملف zip زي ما هو، وتطلع في Plugins تحت Skills. والشرح الكامل في درس «وين تلقى مهارات جاهزة» (skills-6).) `+q:q};
 async function askClaude(q,key,hist){
  const tok=(await SB.auth.getSession()).data.session?.access_token;if(!tok)throw 0;
  const lk=key.startsWith('l:')?key.slice(2):'main';
@@ -569,7 +569,7 @@ function vSkill(id){
  <section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:10px">١. وش فكرة المهارة</h2>${k.idea.map(x=>`<p style="margin-bottom:6px">${esc(x)}</p>`).join('')}
  <h3 style="font-size:16px;margin:14px 0 8px">وش تحتاج؟</h3><ul class="steps">${k.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${ll?`<p style="margin-top:12px">تنشرح في درس <a class="lt" href="#lesson-${k.lesson}">«${esc(ll.t)}»</a></p>`:''}</section>
- <section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:10px">٢. حمّل ملف المهارة</h2><p class="mut" style="margin-bottom:12px">في Claude: اسمك تحت، ثم Settings، ثم Capabilities وفعّل Skills. بعدها Plugins ثم Add وارفع الملف زي ما هو بدون ما تفكّه.</p><button class="btn p" data-dl="${esc(k.file)}">حمّل الملف</button></section></div>
+ <section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:10px">٢. حمّل ملف المهارة</h2><p class="mut" style="margin-bottom:12px">في Claude: من القائمة الجانبية Plugins، ثم Add، وارفع الملف زي ما هو بدون ما تفكّه. وتلقاها بعدها في Plugins تحت Skills.</p><button class="btn p" data-dl="${esc(k.file)}">حمّل الملف</button></section></div>
  <aside class="card"><h2 style="font-size:19px;margin-bottom:6px">٣. ما فهمت فكرة المهارة؟</h2>${chatBox('s:'+k.id,['وش تسوي هذي المهارة؟','كيف أثبّتها في Claude؟','ثبّتها وما اشتغلت'])}</aside></div>`);
 }
 function vAccount(){
