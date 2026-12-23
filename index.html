@@ -460,10 +460,11 @@ function wireChat(){
  });
 }
 const scrollChat=()=>setTimeout(()=>{const m=document.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight},0);
+const skq=(key,q)=>{if(!key.startsWith('s:'))return q;const k=SKILLS.find(x=>x.id===key.slice(2));return k?`(أنا في صفحة مهارة «${k.t}». فكرتها: ${k.idea.join(' ')} تحتاج: ${k.need.join('، ')}. التثبيت: في Claude من اسمك ثم Settings ثم Capabilities وفعّل Skills، بعدها Plugins ثم Add وارفع ملف zip زي ما هو.) `+q:q};
 async function askClaude(q,key,hist){
  const tok=(await SB.auth.getSession()).data.session?.access_token;if(!tok)throw 0;
  const lk=key.startsWith('l:')?key.slice(2):'main';
- const r=await fetch('https://n8n-38e4.srv1957870.hstgr.cloud/webhook/monetify-assistant',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({key:lk,t:lk==='main'?0:Math.round(PL.pos||0),q,hist})});
+ const r=await fetch('https://n8n-38e4.srv1957870.hstgr.cloud/webhook/monetify-assistant',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({key:lk,t:lk==='main'?0:Math.round(PL.pos||0),q:skq(key,q),hist})});
  const j=await r.json();if(!j.text)throw 0;
  const title=k=>{const [c,n]=k.split(/-(?=\d+$)/);const l=C(c)?.lessons[n-1];return l?l.t:k};
  return esc(j.text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
