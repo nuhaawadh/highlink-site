@@ -273,15 +273,20 @@ const MOV={"1": [51, [[0, "وش هو الموشن؟"], [6, "موشن سوينا�
 (()=>{const c=COURSES.find(x=>x.id==='challenge');c.lessons.forEach(l=>{l.b=(window.BUNNY||{})['challenge-'+l.n];if(l.b)l.v='v/challenge-'+l.n+'.mp4'})})();
 const C=id=>COURSES.find(c=>c.id===id);
 
+const SKILLS=[
+{id:'wa',k:'محتوى',t:'محلل الموقع',d:'تعطيه رابط أي موقع، ويطلع لك تقرير بنفس الترتيب كل مرة وأهم خمس تحسينات.',idea:['Claude يقرا صفحة أي موقع من رابطها...','ويطلع تقرير ثابت: وش يبيع ولمين، العرض، الأسعار، أول انطباع، الثقة، وزر الشراء.','وفي الآخر أهم خمس تحسينات تسويها.','جرّبه على موقعك، أو على موقع منافسك.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات'],file:'skills/website-analyzer.zip',lesson:'skills-4'},
+{id:'funnel',k:'محتوى',t:'قمع المحتوى',d:'خطة محتوى تمشي المتابع من أول مرة يشوفك لين يشتري، مع جدول نشر ٤ أسابيع.',idea:['تقول له وش مشروعك ولمين...','ويقسم لك المحتوى على أعلى القمع (يعرفونك) ووسطه (يثقون فيك) وأسفله (يشترون).','ويرتبها لك في جدول نشر أربع أسابيع جاهز.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات'],file:'skills/content-funnel.zip',lesson:'content-1'},
+{id:'brand',k:'تصميم',t:'هوية البراند العربية',d:'تبني هوية بصرية عربية كاملة من الصفر بملفات جاهزة.',idea:['يسألك عن مشروعك وجمهورك...','ويبني لك القصة والتموضع، والشعار، والخطوط العربية، والألوان.','ويطلع لك دليل هوية تعطيه Claude في كل تصميم.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات'],file:'skills/arabic-brand-identity.zip',lesson:'design-5'},
+{id:'builder',k:'مهارات',t:'باني السكيلز',d:'يبني معك أي سكيل جديدة صح من أول مرة، ويراجع سكيلاتك الموجودة.',idea:['تقول له وش الشغلة اللي تكررها...','ويبني لك سكيل مرتبة على الطريقة الرسمية: الوصف والخطوات والأمثلة.','ويراجع أي سكيل عندك ويقول لك وش ينقصها.'],need:['حساب Claude','تفعيل المهارات (Skills) في الإعدادات','يستخدم في اليوم الثالث من التحدي'],file:'skills/skill-builder.zip',lesson:'challenge-3'}];
+const CFILES=[
+{t:'تعليمات نظام WAT',d:'ملف CLAUDE.md لمشروعك: ورك فلو، إيجنت، أدوات.',day:1,file:'challenge/agentic-claude-md.md'},
+{t:'تعليمات باني أتمتات n8n',d:'ملف CLAUDE.md يخلي Claude Code يبني أتمتاتك ويرفعها ويجربها.',day:4,file:'challenge/n8n-workflow-builder-CLAUDE.md'},
+{t:'طلب التعرّف للمساعد التنفيذي',d:'الصقه في Claude عشان يتعرف عليك ويصير مساعدك.',day:7,file:'challenge/ea-onboarding-prompt.md'}];
 const TOOLS=[
-{k:'S',t:'سكيل الكاروسيل',d:'يصمم لك كاروسيل بهوية براندك من فكرة واحدة.',tag:'سكيل'},
-{k:'S',t:'سكيل الهوكات',d:'يبحث عن أقوى الهوكات في مجالك ويكتبها بأسلوبك.',tag:'سكيل'},
-{k:'S',t:'سكيل الانفوجرافيك',d:'بوست معلوماتي مرتب من طلب قصير.',tag:'سكيل'},
-{k:'S',t:'سكيل النشرة البريدية',d:'نفس اللي نبنيه في اليوم الرابع من التحدي.',tag:'سكيل'},
-{k:'C',t:'Claude',d:'الأداة الأساسية في كل الدورات.',tag:'منصة'},
-{k:'n8n',t:'n8n',d:'للأتمتة اللي تشتغل لحالها.',tag:'منصة'},
+{k:'C',t:'Claude',d:'الأداة الأساسية في كل الدورات.',tag:'منصة',url:'https://claude.ai'},
+{k:'n8n',t:'n8n',d:'للأتمتة اللي تشتغل لحالها.',tag:'منصة',url:'https://n8n.io'},
 {k:'F',t:'Firecrawl',d:'يجيب بيانات أي موقع لـClaude.',tag:'منصة',url:'https://firecrawl.link/nuha-almashhur'},
-{k:'B',t:'Blotato',d:'جدولة ونشر المحتوى على كل المنصات.',tag:'منصة'}
+{k:'B',t:'Blotato',d:'جدولة ونشر المحتوى على كل المنصات.',tag:'منصة',url:'https://www.blotato.com'}
 ];
 
 const NOTIFS=[
@@ -549,9 +554,22 @@ function vStore(){const w=new Set(G('notify',[]));
 
 /* tools, account */
 function vTools(){
- return shell('tools',`<header class="ph"><h1>الأدوات والسكيلز</h1><p>كل سكيل نتدرب عليه وكل منصة نستخدمها في الدورات، في مكان واحد ومجانية لك.</p></header>
- ${['سكيل','منصة'].map(tg=>`<h2 class="sec">${tg==='سكيل'?'السكيلز':'المنصات'}</h2><div class="grid" style="margin-bottom:26px">${TOOLS.filter(t=>t.tag===tg).map(t=>`<div class="card tl"><span class="ic">${esc(t.k)}</span><div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p>${tg==='سكيل'?`<button class="btn sm" data-dl>حمّل الملف</button>`:t.url?`<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:`<span class="chip">تشرحها الدورات</span>`}</div></div>`).join('')}</div>`).join('')}
- <p class="sample">ملفات السكيلز تنرفع من لوحة التحكم بعد ربط السيرفر.</p>`);
+ return shell('tools',`<header class="ph"><h1>المهارات والأدوات</h1><p>افتح أي مهارة، وحمّل ملفها وارفعه في Claude. ولو ما فهمت شي، المساعد يجاوبك.</p></header>
+ <div class="grid" style="margin-bottom:22px">${[['١','افتحها','وشوف فكرتها.'],['٢','حمّل ملفها','وارفعه في Claude.'],['٣','اسأل المساعد','لو ما فهمت شي.']].map(([n,t,d])=>`<div class="card tl"><span class="ic">${n}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
+ <h2 class="sec">المهارات</h2><div class="grid" style="margin-bottom:26px">${SKILLS.map(k=>`<a class="card tl" href="#skill-${k.id}"><span class="ic">S</span><div><small class="lt">${esc(k.k)}</small><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p></div></a>`).join('')}</div>
+ <h2 class="sec">ملفات التحدي</h2><div class="grid" style="margin-bottom:26px">${CFILES.map(f=>`<div class="card tl"><span class="ic">${AR(f.day)}</span><div><small class="lt">اليوم ${AR(f.day)}</small><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><button class="btn sm" data-dl="${esc(f.file)}">حمّل الملف</button></div></div>`).join('')}</div>
+ <h2 class="sec">المنصات</h2><div class="grid">${TOOLS.map(t=>`<div class="card tl"><span class="ic">${esc(t.k)}</span><div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p>${t.url?`<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:''}</div></div>`).join('')}</div>`);
+}
+function vSkill(id){
+ const k=SKILLS.find(x=>x.id===id);if(!k)return vTools();
+ const [lc,ln]=k.lesson.split('-');const ll=C(lc)?.lessons[ln-1];
+ return shell('tools',`<p style="margin-bottom:10px"><a class="mut" href="#tools">‹ المهارات</a></p><header class="ph"><small class="lt">${esc(k.k)}</small><h1>${esc(k.t)}</h1></header>
+ <div class="lw"><div>
+ <section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:10px">١. وش فكرة المهارة</h2>${k.idea.map(x=>`<p style="margin-bottom:6px">${esc(x)}</p>`).join('')}
+ <h3 style="font-size:16px;margin:14px 0 8px">وش تحتاج؟</h3><ul class="steps">${k.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${ll?`<p style="margin-top:12px">تنشرح في درس <a class="lt" href="#lesson-${k.lesson}">«${esc(ll.t)}»</a></p>`:''}</section>
+ <section class="card" style="margin-bottom:16px"><h2 style="font-size:19px;margin-bottom:10px">٢. حمّل ملف المهارة</h2><p class="mut" style="margin-bottom:12px">في Claude: اسمك تحت، ثم Settings، ثم Capabilities وفعّل Skills. بعدها Plugins ثم Add وارفع الملف زي ما هو بدون ما تفكّه.</p><button class="btn p" data-dl="${esc(k.file)}">حمّل الملف</button></section></div>
+ <aside class="card"><h2 style="font-size:19px;margin-bottom:6px">٣. ما فهمت فكرة المهارة؟</h2>${chatBox('s:'+k.id,['وش تسوي هذي المهارة؟','كيف أثبّتها في Claude؟','ثبّتها وما اشتغلت'])}</aside></div>`);
 }
 function vAccount(){
  const u=me(),s=sub();const dt=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
@@ -703,7 +721,7 @@ function render(){
  const ok=me()&&subscribed();const open=['home','join','login','thanks'];
  if(!ok&&!open.includes(v)){location.replace('#'+(me()?'login':'home'));return}
  if(ok&&(v==='join'||v==='login'||v==='home')){location.replace('#courses');return}
- const V={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount};
+ const V={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),skill:()=>vSkill(a),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount};
  app.innerHTML=(V[v]||vCourses)();
  setTheme(G('theme','dark'));
  if(v==='join'||v==='login')wireJoin(v==='login');
@@ -720,7 +738,7 @@ function render(){
  document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{P('os',b.dataset.os);render()});
  document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>toast('الفيديو ينعرض بعد رفعه على Bunny Stream'));
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast('تم النسخ، الصقه في Claude حقك'),()=>toast('ما قدرت أنسخ، حدده وانسخه'))});
- document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>toast('التحميل يشتغل بعد ربط السيرفر'));
+ document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{const {data,error}=await SB.storage.from('files').createSignedUrl(b.dataset.dl,120,{download:true});if(error||!data){toast('ما قدرت أحمّل الملف، جرّب بعد شوي');return}location.href=data.signedUrl});
  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{P('theme',b.dataset.th);render()});
  document.querySelectorAll('[data-rmdev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rmdev;if(id===devId()){$('#out').click();return}rmDev(id).then(()=>{render();toast('طلعنا من الجهاز')})});
  $('#out')&&($('#out').onclick=async()=>{await rmDev(devId());await SB.auth.signOut();await sync();location.hash='login';render()});
