@@ -1,6 +1,6 @@
 // بكسلات الإعلانات (ميتا وسناب) لمنصة مونتفاي.
 // حط رقم كل بكسل هنا، ويشتغل لحاله. لو الرقم فاضي ما يتحمّل أي كود.
-window.PIXELS={meta:'',snap:''};
+window.PIXELS={meta:'3008480072833328',snap:'3746c5d6-ab02-4b87-9670-084272a2fbd2'};
 (function(){
  var P=window.PIXELS,on=!!(P.meta||P.snap);
  window.track=function(){};
