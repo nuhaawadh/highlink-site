@@ -350,7 +350,9 @@ async function payReturn(){
  const q=new URLSearchParams(location.search);if(!q.get('pay')||!q.get('id'))return;
  const id=q.get('id'),st=q.get('status');history.replaceState(null,'',location.pathname+'#join');
  if(st!=='paid'){toast('ما تمت عملية الدفع'+(q.get('message')?': '+q.get('message'):'')+'. جرّب مرة ثانية');return}
- const {data}=await SB.functions.invoke('moyasar',{body:{a:'confirm',id}});
+ const w=document.createElement('div');w.id='paywait';w.setAttribute('role','status');w.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(10,14,24,.92);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;text-align:center;padding:20px';w.innerHTML='<div style="width:46px;height:46px;border:4px solid rgba(255,255,255,.2);border-top-color:#b6f26b;border-radius:50%;animation:pw 1s linear infinite"></div><div>وصلنا دفعك، نفعّل اشتراكك الحين…</div><style>@keyframes pw{to{transform:rotate(360deg)}}</style>';document.body.appendChild(w);
+ let data=null;for(let t=0;t<3&&!(data&&data.ok);t++){const r=await SB.functions.invoke('moyasar',{body:{a:'confirm',id}});data=r.data;if(!(data&&data.ok))await new Promise(x=>setTimeout(x,1500))}
+ w.remove();
  if(data&&data.ok){await sync();S.del('J');delete mem.J;location.hash='thanks'}
  else toast('وصلنا الدفع بس ما قدرنا نفعّل الاشتراك تلقائي. راسلنا على info@highlink.tech ورقم العملية: '+id);
 }
