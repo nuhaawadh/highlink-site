@@ -205,6 +205,7 @@ main{padding:28px clamp(16px,3vw,40px) 110px;max-width:1240px;width:100%}
 @media(max-width:800px){.orb{order:-1;width:min(320px,80vw);margin:-10px auto -30px}.hp-hero{grid-template-columns:minmax(0,1fr);padding-top:16px;gap:10px}.hp-pts,.hp-how{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="supabase.js"></script>
+<script src="pixels.js"></script>
 <script src="bunny.js"></script>
 <script src="news.js"></script>
 <script src="lessonx.js"></script>
@@ -328,7 +329,7 @@ const api={
  async sendCode(email,name,login){const {error}=await SB.auth.signInWithOtp({email,options:{shouldCreateUser:!login,data:name?{name}:undefined}});
   if(!error)return'ok';const m=(error.message||'').toLowerCase();return m.includes('signups not allowed')||m.includes('not found')?'nouser':m.includes('rate')||error.status===429?'rate':'err'},
  async verify(email,code){const {error}=await SB.auth.verifyOtp({email,token:code,type:'email'});if(!error)return'ok';return /expired/i.test(error.message)?'expired':'bad'},
- pay(){toast('الدفع الإلكتروني يفتح خلال أيام. تقدر تراسلنا على info@highlink.tech');return false}
+ pay(){window.track&&track('checkout');toast('الدفع الإلكتروني يفتح خلال أيام. تقدر تراسلنا على info@highlink.tech');return false}
 };
 async function sync(){
  const {data:{session}}=await SB.auth.getSession();
@@ -638,11 +639,11 @@ function wireJoin(login){
   await sync();
   if(subscribed()){S.del('J');delete mem.J;location.hash='courses';render();return}
   if(J.login){S.del('J');delete mem.J;mem.lerr='دخلت بإيميل '+J.email+'، بس ما عليه اشتراك فعّال. اشترك من «ما عندك اشتراك؟ اشترك» تحت.';location.hash='login';render();return}
-  P('J',{...J,step:3});location.hash='join';render()});
+  P('J',{...J,step:3});window.track&&track('signup');location.hash='join';render()});
  $('#again')&&($('#again').onclick=async()=>{const r=await api.sendCode(J.email,J.name,J.login);toast(r==='ok'?'أرسلنا كود جديد':r==='rate'?'انتظر دقيقة وجرّب':'صار خطأ، جرّب مرة ثانية')});
  $('#pay')&&($('#pay').onclick=()=>{api.pay()});
 }
-function vThanks(){const sb=sub();const link=location.href.split('#')[0];const os=G('os','iphone');
+function vThanks(){const sb=sub();try{const k='px_'+(sb&&sb.start);if(sb&&+sb.price>0&&window.track&&!localStorage.getItem(k)){track('purchase',{value:+sb.price||0,currency:'SAR'});localStorage.setItem(k,1)}}catch(e){}const link=location.href.split('#')[0];const os=G('os','iphone');
  const dt=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
  const steps={iphone:['افتح المنصة في سفاري','اضغط زر المشاركة تحت','اضغط «عرض المزيد» وانزل تحت','اضغط «إضافة إلى الصفحة الرئيسية»، بعدها «إضافة»'],android:['افتح المنصة في كروم','اضغط النقاط الثلاث فوق','اضغط «الإضافة إلى الشاشة الرئيسية»','الخطوات تختلف شوي على حسب جوالك ومتصفحك'],pc:['افتح المنصة في كروم','اضغط النقاط الثلاث فوق','اختر «البث والحفظ والمشاركة»','اضغط «إنشاء اختصار»، وتلقاها على سطح المكتب']};
  return `<div class="auth ty"><a class="brand" href="#courses"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a>
