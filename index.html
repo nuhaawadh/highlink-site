@@ -397,7 +397,7 @@ const topActs=()=>{const u=me();const k=unread();return `<div class="acts"><butt
 function shell(active,body){
  const u=me();
  return `<div class="shell"><aside class="side"><div class="side-top"><a class="brand" href="#courses"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a></div>${topActs()}
- <nav class="nav">${NAV.map(([h,t,i])=>`<a href="#${h}" class="${active===h?'on':''}">${i}${t}${h==='news'&&newsDot()?'<b class="dot"></b>':''}</a>`).join('')}</nav>
+ <nav class="nav">${(u?.admin?[...NAV,['stats','الإحصائيات',I.flag]]:NAV).map(([h,t,i])=>`<a href="#${h}" class="${active===h?'on':''}">${i}${t}${h==='news'&&newsDot()?'<b class="dot"></b>':''}</a>`).join('')}</nav>
  <a class="me" href="#account"><span class="av">${esc((u?.name||'؟')[0])}</span><span><b>${esc(u?.name||'')}</b><small>اشتراك ${esc(sub()?.plan||'')}</small></span></a></aside>
  <main><div class="mtop"><a class="brand" style="padding:0" href="#courses"><span class="mark">M</span><span>مونتفاي</span></a>${topActs()}</div>${body}</main>
  <nav class="tabs">${TABS.map(([h,t])=>{const n=NAV.find(x=>x[0]===h);return`<a class="tab ${active===h?'on':''}" href="#${h}">${n[2]}${t}${h==='news'&&newsDot()?'<b class="dot"></b>':''}</a>`}).join('')}</nav>
@@ -796,12 +796,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if
 /* ---------- router ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t}
 let lastH='';
+/* admin stats */
+function vStats(){
+ return shell('stats',`<header class="ph"><h1>الإحصائيات</h1><p>مين متصل الحين، والمشتركين، وأكثر الدروس. تتحدث كل دقيقة.</p></header><div id="statsBox"><p class="mut">نجيب الأرقام…</p></div>`);
+}
+let statsT=0;
+async function loadStats(){
+ const box=$('#statsBox');if(!box)return;
+ const {data:d,error}=await SB.rpc('admin_stats');
+ if(!$('#statsBox'))return;
+ if(error||!d){box.innerHTML='<p class="mut">ما قدرنا نجيب الإحصائيات. جرّب بعد شوي.</p>';return}
+ const ago=t=>{if(!t)return'ما دخل';const m=Math.round((Date.now()-Date.parse(t))/6e4);return m<2?'الحين':m<60?'قبل '+AR(m)+' دقيقة':m<1440?'قبل '+AR(Math.round(m/60))+' ساعة':'قبل '+AR(Math.round(m/1440))+' يوم'};
+ const dt=t=>t?new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short',year:'numeric'}):'-';
+ const ln=(c,n)=>{const k=C(c),l=k&&k.lessons[n-1];return esc((k?k.title:c)+' · '+(l?l.t:'درس '+n))};
+ const kpi=(n,t,sub)=>`<div class="card" style="padding:16px"><div style="font-size:30px;font-weight:800;color:var(--lt)">${AR(n)}</div><b>${t}</b>${sub?`<small class="mut" style="display:block">${sub}</small>`:''}</div>`;
+ const on=d.online||[];
+ box.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px">
+ ${kpi(on.length,'متصل الحين','آخر ٣ دقايق')}${kpi(d.active_subs,'اشتراك فعّال',AR(d.paid_subs)+' دافع · '+AR(d.free_subs)+' مجاني')}${kpi(d.new_subs_7d,'اشتراك جديد','آخر ٧ أيام')}${kpi(d.active_24h,'دخلوا اليوم','آخر ٢٤ ساعة')}${kpi(d.active_7d,'دخلوا هالأسبوع','آخر ٧ أيام')}${kpi(d.revenue_30d,'ريال','دخل آخر ٣٠ يوم')}</div>
+ <section class="card" style="margin-bottom:18px"><h3 style="margin-bottom:10px">متصلين الحين</h3>${on.length?on.map(o=>`<div class="row"><b>${esc(o.name||o.email)}</b><small class="mut">${ago(o.last_seen)}</small></div>`).join(''):'<p class="mut">ما فيه أحد متصل هاللحظة.</p>'}</section>
+ <section class="card" style="margin-bottom:18px"><h3 style="margin-bottom:10px">أكثر الدروس اللي خلصوها</h3>${(d.top_lessons||[]).length?d.top_lessons.map(t=>`<div class="row"><span>${ln(t.course,t.lesson)}</span><b>${AR(t.n)}</b></div>`).join(''):'<p class="mut">لسه ما أحد خلّص درس.</p>'}</section>
+ <section class="card"><h3 style="margin-bottom:10px">الأعضاء (${AR((d.members||[]).length)})</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:right;color:var(--mut)"><th style="padding:8px">العضو</th><th style="padding:8px">الاشتراك</th><th style="padding:8px">ينتهي</th><th style="padding:8px">آخر دخول</th><th style="padding:8px">دروس</th></tr></thead><tbody>
+ ${(d.members||[]).map(m=>{const act=m.until&&Date.parse(m.until)>Date.now();return `<tr style="border-top:1px solid var(--ln)"><td style="padding:8px"><b>${esc(m.name||'-')}</b><small class="mut" style="display:block" dir="ltr">${esc(m.email||'')}</small></td><td style="padding:8px">${act?(m.price>0?'دافع':'مجاني'):'<span class="mut">بدون</span>'}</td><td style="padding:8px">${dt(m.until)}</td><td style="padding:8px">${ago(m.last_seen)}</td><td style="padding:8px">${AR(m.lessons_done)}</td></tr>`}).join('')}</tbody></table></div></section>
+ <small class="mut" style="display:block;margin-top:10px">آخر تحديث: ${new Date().toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}</small>`;
+}
+/* heartbeat: keeps "online now" accurate */
+setInterval(()=>{if(me()&&document.visibilityState==='visible')SB.rpc('register_device',{p_device:devId(),p_label:devLabel()})},60000);
+setInterval(()=>{if(location.hash==='#stats'&&document.visibilityState==='visible')loadStats()},60000);
+
 function render(){
  const h=(location.hash.slice(1)||'courses');const [v,a,b]=h.split('-');const app=$('#app');
  const ok=me()&&subscribed();const open=['home','join','login','thanks','course','lesson'];
  if(!ok&&!open.includes(v)){location.replace('#'+(me()?'login':'home'));return}
  if(ok&&(v==='join'||v==='login'||v==='home')){location.replace('#courses');return}
- const V0={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),skill:()=>vSkill(a),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount};
+ const V0={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),skill:()=>vSkill(a),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount,stats:()=>me()?.admin?vStats():vCourses()};
  const V=ok?V0:{...V0,course:()=>vGCourse(a),lesson:()=>vGLesson(a,b)};
  app.innerHTML=(V[v]||vCourses)();
  setTheme(G('theme','dark'));
@@ -825,6 +852,7 @@ function render(){
  $('#out')&&($('#out').onclick=async()=>{await rmDev(devId());await SB.auth.signOut();await sync();location.hash='login';render()});
  $('#renew')&&($('#renew').onclick=()=>api.pay());
  runOrb();
+ if(v==='stats'&&me()?.admin)loadStats();
  v==='lesson'?wirePlayer(a,+b):wirePlayer();
  $('#doneBtn')&&($('#doneBtn').onclick=()=>{const c=C(a),n=+b;markDone(a,n);P('pts',G('pts',0)+1);const nx=c.lessons[n];location.hash=nx?`lesson-${a}-${nx.n}`:`course-${a}`;if(!nx)toast('خلّصت الدورة')});
  if(h!==lastH)window.scrollTo(0,0);lastH=h;
