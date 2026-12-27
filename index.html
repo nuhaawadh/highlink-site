@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;c
 h1,h2,h3{line-height:1.2;margin:0}p{margin:0}
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.stickycta{display:none}@media(max-width:760px){.stickycta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;background:rgba(17,24,39,.96);border:1px solid rgba(182,242,107,.35);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px)}.stickycta b{display:block;font-size:16px}.stickycta small{color:#9aa3b2;font-size:12px}.stickycta .btn{padding:10px 18px;white-space:nowrap}.hp{padding-bottom:90px}}</style>
 </head>
 <body>
 <style>
@@ -330,7 +330,8 @@ const api={
   if(!error)return'ok';const m=(error.message||'').toLowerCase();return m.includes('signups not allowed')||m.includes('not found')?'nouser':m.includes('rate')||error.status===429?'rate':'err'},
  async verify(email,code){const {error}=await SB.auth.verifyOtp({email,token:code,type:'email'});if(!error)return'ok';return /expired/i.test(error.message)?'expired':'bad'},
  async pay(){
-  const {data:{session}}=await SB.auth.getSession();if(!session){location.hash='join';return false}
+  const {data:{session}}=await SB.auth.getSession();const GJ=G('J',{});
+  if(!session&&!(GJ.email&&GJ.guest)){location.hash='join';return false}
   window.track&&track('checkout');
   const {data}=await SB.functions.invoke('moyasar',{body:{a:'cfg'}});
   if(!data||!data.ok){toast('الدفع الإلكتروني يفتح قريب. تقدر تراسلنا على info@highlink.tech');return false}
@@ -342,7 +343,7 @@ const api={
   document.body.appendChild(m);m.querySelector('#payx').onclick=()=>m.remove();
   Moyasar.init({element:'#paybox .mysr-form',language:'ar',amount:data.amount,currency:'SAR',description:'اشتراك مونتفاي السنوي',
    publishable_api_key:data.pk,callback_url:location.origin+'/?pay=1',methods:['creditcard'],supported_networks:['mada','visa','mastercard'],
-   metadata:{platform:'monetify',user_id:session.user.id,email:session.user.email}});
+   metadata:session?{platform:'monetify',user_id:session.user.id,email:session.user.email}:{platform:'monetify',guest:'1',email:GJ.email,name:(GJ.name||'').slice(0,80)}});
   return false}
 };
 function payLib(){if(window.Moyasar)return Promise.resolve();return new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.moyasar.com/mpf/1.15.0/moyasar.css';document.head.appendChild(l);const x=document.createElement('script');x.src='https://cdn.moyasar.com/mpf/1.15.0/moyasar.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
@@ -351,7 +352,11 @@ async function payReturn(){
  const id=q.get('id'),st=q.get('status');history.replaceState(null,'',location.pathname+'#join');
  if(st!=='paid'){toast('ما تمت عملية الدفع'+(q.get('message')?': '+q.get('message'):'')+'. جرّب مرة ثانية');return}
  const w=document.createElement('div');w.id='paywait';w.setAttribute('role','status');w.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(10,14,24,.92);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;text-align:center;padding:20px';w.innerHTML='<div style="width:46px;height:46px;border:4px solid rgba(255,255,255,.2);border-top-color:#b6f26b;border-radius:50%;animation:pw 1s linear infinite"></div><div>وصلنا دفعك، نفعّل اشتراكك الحين…</div><style>@keyframes pw{to{transform:rotate(360deg)}}</style>';document.body.appendChild(w);
- let data=null;for(let t=0;t<3&&!(data&&data.ok);t++){const r=await SB.functions.invoke('moyasar',{body:{a:'confirm',id}});data=r.data;if(!(data&&data.ok))await new Promise(x=>setTimeout(x,1500))}
+ const {data:{session}}=await SB.auth.getSession();const act=session?'confirm':'confirm_guest';
+ let data=null;for(let t=0;t<3&&!(data&&data.ok);t++){const r=await SB.functions.invoke('moyasar',{body:{a:act,id}});data=r.data;if(!(data&&data.ok))await new Promise(x=>setTimeout(x,1500))}
+ if(data&&data.ok&&!session){
+  if(data.token_hash){const {error}=await SB.auth.verifyOtp({token_hash:data.token_hash,type:'magiclink'});if(!error){await addDev();await sync();w.remove();S.del('J');delete mem.J;location.hash='thanks';render();return}}
+  w.remove();S.del('J');delete mem.J;P('J',{step:1,email:data.email||''});mem.lerr='اشتراكك مفعّل على '+(data.email||'إيميلك')+'. ادخل بالكود اللي يوصلك على الإيميل.';location.hash='login';render();return}
  w.remove();
  if(data&&data.ok){await sync();S.del('J');delete mem.J;location.hash='thanks'}
  else toast('وصلنا الدفع بس ما قدرنا نفعّل الاشتراك تلقائي. راسلنا على info@highlink.tech ورقم العملية: '+id);
@@ -636,9 +641,9 @@ function vJoin(login){
  return `<div class="auth"><a class="brand" href="#join"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a>
  ${login?`<h1 style="font-size:30px;font-weight:800;margin:10px 0 6px">ادخل حسابك</h1><p class="mut" style="margin-bottom:18px">يوصلك كود على إيميلك.</p>`
  :`<h1 style="font-size:30px;font-weight:800;margin:10px 0 6px">اشترك في مونتفاي</h1><div class="price"><b>١٩٩</b><span class="mut">ريال بالسنة · سعر الإطلاق</span></div><p class="mut" style="font-size:14px">يزيد السعر بعد ما يكتمل المجتمع ١٠٠ عضو، وتبقى على سعرك.</p><p style="font-size:14px;font-weight:700;margin-top:6px">ضمان استرجاع كامل خلال ١٥ يوم من الدفع.</p><ul class="perks">${perks.map(p=>`<li>${p}</li>`).join('')}</ul>`}
- ${step(1,login?'إيميلك':'بياناتك',`<form id="f1">${login&&mem.lerr?`<p class="err" role="alert" style="margin:0 0 12px">${esc(mem.lerr)}</p>`:''}${login?'':`<label class="field"><span>اسمك</span><input class="inp" name="n" autocomplete="name" value="${esc(J.name||'')}" required></label>`}<label class="field"><span>إيميلك</span><input class="inp" name="e" type="email" dir="ltr" autocomplete="email" value="${esc(J.email||'')}" required></label><button class="btn p" style="width:100%">${login?'أرسل الكود':'تسجيل'}</button></form>`)}
- ${step(2,'الكود اللي وصلك على الإيميل',`<form id="f2"><p class="mut" style="font-size:14px;margin-bottom:10px">أرسلناه لـ <b dir="ltr">${esc(J.email||'')}</b>. ما لقيته؟ شيّك البريد غير المرغوب.</p><div class="code">${[0,1,2,3,4,5].map(i=>`<input class="inp" inputmode="numeric" maxlength="1" data-ci="${i}" aria-label="رقم ${i+1}">`).join('')}</div><p class="err" id="cerr" role="alert" hidden></p><button class="btn p" style="width:100%;margin-top:12px">تأكيد</button><button type="button" class="btn g sm" id="again" style="margin-top:8px">أرسل الكود مرة ثانية</button></form>`)}
- ${login?'':step(3,'الدفع',`<p class="mut" style="margin-bottom:12px">مدى، فيزا وماستركارد. تدخل المنصة على طول بعد الدفع، ومعك ضمان استرجاع كامل خلال ١٥ يوم.</p><button class="btn p" id="pay" style="width:100%">ادفع ١٩٩ ريال</button><p class="mut" style="font-size:13px;margin-top:10px">بالدفع توافق على <a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.</p>`)}
+ ${step(1,login?'إيميلك':'بياناتك',`<form id="f1">${login&&mem.lerr?`<p class="err" role="alert" style="margin:0 0 12px">${esc(mem.lerr)}</p>`:''}${login?'':`<label class="field"><span>اسمك</span><input class="inp" name="n" autocomplete="name" value="${esc(J.name||'')}" required></label>`}<label class="field"><span>إيميلك</span><input class="inp" name="e" type="email" dir="ltr" autocomplete="email" value="${esc(J.email||'')}" required></label><button class="btn p" style="width:100%">${login?'أرسل الكود':me()?'تسجيل':'ادفع ١٩٩ ريال واشترك'}</button>${!login&&!me()?`<p class="mut" style="font-size:13px;margin-top:10px">مدى، فيزا وماستركارد. حسابك ينفتح على طول بعد الدفع، ومعك ضمان استرجاع كامل خلال ١٥ يوم. بالدفع توافق على <a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.</p>`:''}</form>`)}
+ ${!login&&!me()?'':step(2,'الكود اللي وصلك على الإيميل',`<form id="f2"><p class="mut" style="font-size:14px;margin-bottom:10px">أرسلناه لـ <b dir="ltr">${esc(J.email||'')}</b>. ما لقيته؟ شيّك البريد غير المرغوب.</p><div class="code">${[0,1,2,3,4,5].map(i=>`<input class="inp" inputmode="numeric" maxlength="1" data-ci="${i}" aria-label="رقم ${i+1}">`).join('')}</div><p class="err" id="cerr" role="alert" hidden></p><button class="btn p" style="width:100%;margin-top:12px">تأكيد</button><button type="button" class="btn g sm" id="again" style="margin-top:8px">أرسل الكود مرة ثانية</button></form>`)}
+ ${login||!me()?'':step(3,'الدفع',`<p class="mut" style="margin-bottom:12px">مدى، فيزا وماستركارد. تدخل المنصة على طول بعد الدفع، ومعك ضمان استرجاع كامل خلال ١٥ يوم.</p><button class="btn p" id="pay" style="width:100%">ادفع ١٩٩ ريال</button><p class="mut" style="font-size:13px;margin-top:10px">بالدفع توافق على <a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.</p>`)}
  <a class="card tyc tlr help" href="mailto:info@highlink.tech?subject=${encodeURIComponent('مشكلة في الدخول لمونتفاي')}"><span class="ic">${I.msg}</span><div><small class="mut">مشكلة في الإيميل أو الدخول؟</small><b>راسلنا على info@highlink.tech</b></div></a>
  <p style="text-align:center;margin-top:16px"><a class="mut" href="#home">الصفحة الرئيسية</a> · <a class="lt" href="#${login?'join':'login'}">${login?'ما عندك اشتراك؟ اشترك':'عندك اشتراك؟ ادخل'}</a></p></div>`;
 }
@@ -646,6 +651,7 @@ function wireJoin(login){
  const J=G('J',{step:1});
  const busy=(b,on)=>{if(b){b.disabled=on;b.style.opacity=on?.6:1}};
  $('#f1')&&($('#f1').onsubmit=async e=>{e.preventDefault();delete mem.lerr;const f=e.target;const email=f.e.value.trim().toLowerCase();const name=f.n?f.n.value.trim():'';
+  if(!login&&!me()){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){toast('شيّك على الإيميل');return}P('J',{step:1,name,email,guest:1});window.track&&track('signup');api.pay();return}
   const bt=f.querySelector('button');busy(bt,true);const r=await api.sendCode(email,name,login);busy(bt,false);
   if(r==='nouser'){toast('ما لقينا اشتراك بهذا الإيميل');return}
   if(r==='rate'){toast('طلبت كود كثير، انتظر دقيقة وجرّب');return}
@@ -769,7 +775,7 @@ function vHome(){
  <section class="hp-sec" id="axes"><h2>المحاور الكاملة</h2><p class="mut">اضغط على أي دورة وتشوف دروسها كلها.</p>
  ${COURSES.map(c=>`<details class="ax" id="ax-${c.id}"><summary><b>${esc(c.title)}</b><span class="mut">${lessonsN(c.lessons.length)}</span></summary><ol>${c.lessons.map(l=>`<li>${esc(l.t)}</li>`).join('')}</ol></details>`).join('')}</section>
  <section class="hp-end"><h2>ابدأ اليوم، وبعد شهر شوف وين صرت</h2>${cta}</section>
- <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://highlink.tech/monetify" target="_blank" rel="noopener">الأسعار وسياسة الاسترجاع</a><a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a><a href="https://highlink.tech/privacy.html" target="_blank" rel="noopener">الخصوصية</a><a href="#login">عندك اشتراك؟ ادخل</a></span></footer></div>`;
+ <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://highlink.tech/monetify" target="_blank" rel="noopener">الأسعار وسياسة الاسترجاع</a><a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a><a href="https://highlink.tech/privacy.html" target="_blank" rel="noopener">الخصوصية</a><a href="#login">عندك اشتراك؟ ادخل</a></span></footer><div class="stickycta"><div><b>١٩٩ ريال بالسنة</b><small>ضمان استرجاع ١٥ يوم</small></div><a class="btn p" href="#join">اشترك الحين</a></div></div>`;
 }
 
 /* demo player: stands in for the Bunny video until lessons are uploaded */
