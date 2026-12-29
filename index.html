@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -627,7 +627,7 @@ function vSkill(id){
 }
 function vAccount(){
  const u=me(),s=sub();const dt=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
- const th=G('theme','dark');
+ const th=G('theme','light');
  return shell('account',`<header class="ph"><h1>حسابي</h1></header><section class="card" style="max-width:640px">
  <div class="row"><span class="mut">الاسم</span><b>${esc(u.name)}</b></div><div class="row"><span class="mut">الإيميل</span><b dir="ltr">${esc(u.email)}</b></div>
  <div class="row"><span class="mut">الاشتراك</span><b>${esc(s.plan)} · ${AR(s.price)} ريال</b></div><div class="row"><span class="mut">يتجدد في</span><b>${dt(s.until)}</b></div>
@@ -845,14 +845,14 @@ function render(){
  const V0={home:vHome,join:()=>vJoin(false),login:()=>vJoin(true),thanks:vThanks,course:()=>vCourse(a),lesson:()=>vLesson(a,b),skill:()=>vSkill(a),assistant:vAssistant,news:()=>a?vNewsItem(a):vNews(),store:vStore,community:vCommunity,challenge:vChallenge,tools:vTools,account:vAccount,stats:()=>me()?.admin?vStats():vCourses()};
  const V=ok?V0:{...V0,course:()=>vGCourse(a),lesson:()=>vGLesson(a,b)};
  app.innerHTML=(V[v]||vCourses)();
- setTheme(G('theme','dark'));
+ setTheme(G('theme','light'));
  if(v==='join'||v==='login')wireJoin(v==='login');
  document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{const d=$('#ax-'+b.dataset.goto);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
  wireChat();wireCommunity();wireChallenge();
  const cq=$('#cq');if(cq){cq.oninput=()=>{mem.cq=cq.value;$('#cgrid').innerHTML=gridHTML()}}
  document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{P('lvf',b.dataset.lv);document.querySelectorAll('[data-lv]').forEach(x=>x.classList.toggle('on',x===b));$('#cgrid').innerHTML=gridHTML()});
  $('#hideW')&&($('#hideW').onclick=()=>{P('hideWelcome',1);render()});
- document.querySelectorAll('#thBtn').forEach(b=>b.onclick=()=>{P('theme',G('theme','dark')==='dark'?'light':'dark');render()});
+ document.querySelectorAll('#thBtn').forEach(b=>b.onclick=()=>{P('theme',G('theme','light')==='dark'?'light':'dark');render()});
  document.querySelectorAll('#bellBtn').forEach(b=>b.onclick=e=>{e.stopPropagation();const bp=$('#bellPanel');if(!bp.hidden){bp.hidden=true;return}
   const seen=new Set(G('seen',[]));bp.innerHTML=`<div class="bph"><b>التنبيهات</b><button class="btn sm g" id="allRead">قرأتها كلها</button></div>`+NOTIFS.map(n=>`<a href="#${n.h}" class="bpi ${seen.has(n.id)?'':'new'}" data-nid="${n.id}"><span>${esc(n.t)}</span><small>${esc(n.ago)}</small></a>`).join('')+`<p class="sample" style="padding:0 14px 12px">تنبيهات للعرض.</p>`;
   bp.hidden=false;bp.querySelectorAll('[data-nid]').forEach(x=>x.onclick=()=>{seen.add(x.dataset.nid);P('seen',[...seen])});$('#allRead').onclick=()=>{P('seen',NOTIFS.map(n=>n.id));render()}});
