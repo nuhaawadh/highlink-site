@@ -76,6 +76,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .card .n{color:var(--ink-3)}
 .card p{font-size:15px;line-height:1.7;color:var(--ink-2)}
 .card.prod{color:inherit;text-decoration:none;transition:border-color .2s}.card.prod:hover{border-color:var(--ink)}.card.prod .pl{display:flex;align-items:center;gap:var(--s3)}.card.prod .pl img{border-radius:12px;flex:none}.card.prod .go{font-weight:700;font-size:15px}
+@media(min-width:1000px){#products .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .steps{background:var(--paper-2)}
 .step{display:grid;gap:var(--s3);align-content:start}
@@ -458,6 +459,7 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
     <div class="grid2">
       <a class="card prod" href="https://ranna.highlink.tech/" target="_blank" rel="noopener"><span class="n mono">منتج · 01</span><span class="pl"><img src="ranna-icon.png" alt="" width="48" height="48"><h3>رنّة: بديل البيجر للكافيهات والمطاعم</h3></span><p>العميل يمسح الكود ويتابع طلبه من جواله، ولما يجهز يرن جواله وينطق رقم طلبه. بدون أجهزة بيجر تضيع، وبدون تطبيق ينزّله أحد، ومتوافقة مع جميع أنظمة الكاشير. من 599 ريال للفرع بالسنة.</p><span class="go">زور موقع رنّة ←</span></a>
       <a class="card prod" href="https://timeela.com/" target="_blank" rel="noopener"><span class="n mono">منتج · 02</span><span class="pl"><img src="timeela-icon.png" alt="" width="48" height="48"><h3>تايميلا: نظام حجوزات للصالونات النسائية</h3></span><p>العميلة تحجز من رابط الصالون في أي وقت، والموعد ينزل في جدول الموظفة على طول. ومعه الكاشير والعمولات والمصروفات والتقارير في مكان واحد، بالعربي والإنجليزي.</p><span class="go">زور موقع تايميلا ←</span></a>
+      <a class="card prod" href="https://monetify.highlink.tech/" target="_blank" rel="noopener"><span class="n mono">منتج · 03</span><span class="pl"><img src="monetify-icon.png" alt="" width="48" height="48"><h3>مونتفاي: منصة تعليم الذكاء الاصطناعي للدخل</h3></span><p>تتعلم Claude من الصفر، وتبني بيدك أتمتة وإيجنت وموقع ومحتوى بهوية براندك، وتعرف كيف تبيعها خدمة. 15 دورة ودروس جديدة كل شهر، ومساعد يجاوبك من نفس الدرس، وكيتات جاهزة، ومجتمع. 199 ريال بالسنة.</p><span class="go">زور منصة مونتفاي ←</span></a>
     </div>
   </div>
 </section>
@@ -729,10 +731,10 @@ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 
     ['#products h2',['Ready-made products that work from day one']],
     ['#products .sub',['Systems we built for everyday problems. Subscribe and start right away.']],
-    ['#products .card .n',['Product · 01','Product · 02']],
-    ['#products .card h3',['Ranna: the pager replacement for cafés and restaurants','Timeela: a booking system for women’s salons']],
-    ['#products .card p',['The customer scans a code and follows their order on their phone. When it is ready, the phone rings and reads out the order number. No pagers to lose, no app to install, and it works with any POS system. From 599 SAR per branch per year.','Clients book from the salon’s own link at any time, and the appointment lands straight in the specialist’s schedule. The cashier, commissions, expenses and reports sit in the same place, in Arabic and English.']],
-    ['#products .go',['Visit Ranna','Visit Timeela']],
+    ['#products .card .n',['Product · 01','Product · 02','Product · 03']],
+    ['#products .card h3',['Ranna: the pager replacement for cafés and restaurants','Timeela: a booking system for women’s salons','Monetify: an AI learning platform for extra income']],
+    ['#products .card p',['The customer scans a code and follows their order on their phone. When it is ready, the phone rings and reads out the order number. No pagers to lose, no app to install, and it works with any POS system. From 599 SAR per branch per year.','Clients book from the salon’s own link at any time, and the appointment lands straight in the specialist’s schedule. The cashier, commissions, expenses and reports sit in the same place, in Arabic and English.','Learn Claude from scratch and build your own automations, agents, websites and on-brand content, then learn how to sell them as a service. 15 courses with new lessons every month, an assistant that answers from the lesson itself, ready-made Kits and a community. 199 SAR per year.']],
+    ['#products .go',['Visit Ranna','Visit Timeela','Visit Monetify']],
 
     ['#faq h2',['Questions to ask before you reach out']],
     ['#faq summary',[
