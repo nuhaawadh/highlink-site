@@ -765,8 +765,8 @@ function vHome(){
  const totalL=COURSES.reduce((a,c)=>a+c.lessons.length,0),totalH=Math.round(COURSES.reduce((a,c)=>a+c.sec,0)/3600);
  const cta=`<div class="hp-price"><b>٩٩</b><span>ريال بالسنة<br><small style="display:inline-block;margin-top:6px;background:#A8E85C;color:#0B1020;font-weight:800;padding:3px 12px;border-radius:999px">العرض حتى ٣١ يناير</small></span></div><a class="btn p big" href="#join">اشترك الحين</a><p class="mut small">تدخل المنصة على طول بعد الدفع · ضمان استرجاع ١٥ يوم · سعر الإطلاق لأول ١٠٠ عضو</p>`;
  return `<div class="hp"><header class="hp-top"><a class="brand" href="#home"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a><nav><a class="btn sm g" href="#login">ادخل</a><a class="btn sm p" href="#join">اشترك</a></nav></header>
- <section class="hp-hero"><div><h1>خلّ الذكاء الاصطناعي<br><span class="lt">يبني لك دخل ثاني</span></h1>
- <p class="lead">تتعلم Claude من الصفر، وتبني بيدك أتمتة وإيجنت وموقع ومحتوى بهوية براندك، وتعرف كيف تبيعها. خطوة بخطوة، حتى لو ما عمرك فتحت Claude.</p>${cta}</div>
+ <section class="hp-hero"><div><h1>خلّ الذكاء الاصطناعي<br><span class="lt">يشتغل عنك</span></h1>
+ <p class="lead">تتعلم Claude من الصفر، وتبني بيدك أتمتة وإيجنت وموقع ومحتوى بهوية براندك. خطوة بخطوة، حتى لو ما عمرك فتحت Claude.</p>${cta}</div>
  ${orbHTML()}</section>
  <section class="hp-sec"><div class="card gfree"><div><h2 style="margin:0 0 6px">جرّب قبل ما تشترك</h2><p class="mut">أول درسين من كل دورة مفتوحة لك مجانًا، بدون تسجيل. ومعها المساعد اللي يعرف وين واقف في الفيديو.</p></div><a class="btn p" href="#lesson-basics-1">${I.play}ابدأ أول درس مجاني</a></div></section>
  <section class="hp-pts">${[['دورات تكبر كل شهر','تنزل دورات جديدة على نفس اشتراكك بدون ما تدفع زيادة.'],['مجتمع ما تمشي فيه لحالك','تسأل وتشارك نتايجك، ونهى ترد عليك بنفسها.'],['تطبيق مو كلام','كل درس تحته خطوات وبرومبت جاهز تطبّقه على مشروعك.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</section>
