@@ -336,7 +336,7 @@ const api={
   let code='';try{code=sessionStorage.getItem('mcode')||''}catch(e){}
   const {data}=await SB.functions.invoke('moyasar',{body:code?{a:'cfg',code}:{a:'cfg'}});
   if(data&&data.bad_code){try{sessionStorage.removeItem('mcode')}catch(e){}toast('كود الخصم غير صالح أو مستخدم. السعر ٩٩ ريال')}
-  if(!data||!data.ok){toast('الدفع الإلكتروني يفتح قريب. تقدر تراسلنا على info@highlink.tech');return false}
+  if(!data||!data.ok){toast('الدفع الإلكتروني يفتح قريب. راسلنا واتساب على 0554627545');return false}
   await payLib();
   let m=document.getElementById('paybox');if(m)m.remove();
   m=document.createElement('div');m.id='paybox';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
@@ -362,7 +362,7 @@ async function payReturn(){
   w.remove();S.del('J');delete mem.J;P('J',{step:1,email:data.email||''});mem.lerr='اشتراكك مفعّل على '+(data.email||'إيميلك')+'. ادخل بالكود اللي يوصلك على الإيميل.';location.hash='login';render();return}
  w.remove();
  if(data&&data.ok){await sync();S.del('J');delete mem.J;location.hash='thanks'}
- else toast('وصلنا الدفع بس ما قدرنا نفعّل الاشتراك تلقائي. راسلنا على info@highlink.tech ورقم العملية: '+id);
+ else toast('وصلنا الدفع بس ما قدرنا نفعّل الاشتراك تلقائي. راسلنا واتساب على 0554627545 ورقم العملية: '+id);
 }
 
 async function sync(){
@@ -647,7 +647,7 @@ function vJoin(login){
  ${step(1,login?'إيميلك':'بياناتك',`<form id="f1">${login&&mem.lerr?`<p class="err" role="alert" style="margin:0 0 12px">${esc(mem.lerr)}</p>`:''}${login?'':`<label class="field"><span>اسمك</span><input class="inp" name="n" autocomplete="name" value="${esc(J.name||'')}" required></label>`}<label class="field"><span>إيميلك</span><input class="inp" name="e" type="email" dir="ltr" autocomplete="email" value="${esc(J.email||'')}" required></label><button class="btn p" style="width:100%">${login?'أرسل الكود':me()?'تسجيل':'ادفع ٩٩ ريال واشترك'}</button>${!login&&!me()?`<p class="mut" style="font-size:13px;margin-top:10px">مدى، فيزا وماستركارد. حسابك ينفتح على طول بعد الدفع، ومعك ضمان استرجاع كامل خلال ١٥ يوم. بالدفع توافق على <a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.</p>`:''}</form>`)}
  ${!login&&!me()?'':step(2,'الكود اللي وصلك على الإيميل',`<form id="f2"><p class="mut" style="font-size:14px;margin-bottom:10px">أرسلناه لـ <b dir="ltr">${esc(J.email||'')}</b>. ما لقيته؟ شيّك البريد غير المرغوب.</p><div class="code">${[0,1,2,3,4,5].map(i=>`<input class="inp" inputmode="numeric" maxlength="1" data-ci="${i}" aria-label="رقم ${i+1}">`).join('')}</div><p class="err" id="cerr" role="alert" hidden></p><button class="btn p" style="width:100%;margin-top:12px">تأكيد</button><button type="button" class="btn g sm" id="again" style="margin-top:8px">أرسل الكود مرة ثانية</button></form>`)}
  ${login||!me()?'':step(3,'الدفع',`<p class="mut" style="margin-bottom:12px">مدى، فيزا وماستركارد. تدخل المنصة على طول بعد الدفع، ومعك ضمان استرجاع كامل خلال ١٥ يوم.</p><button class="btn p" id="pay" style="width:100%">ادفع ٩٩ ريال</button><p class="mut" style="font-size:13px;margin-top:10px">بالدفع توافق على <a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.</p>`)}
- <a class="card tyc tlr help" href="mailto:info@highlink.tech?subject=${encodeURIComponent('مشكلة في الدخول لمونتفاي')}"><span class="ic">${I.msg}</span><div><small class="mut">مشكلة في الإيميل أو الدخول؟</small><b>راسلنا على info@highlink.tech</b></div></a>
+ <a class="card tyc tlr help" href="https://wa.me/966554627545?text=${encodeURIComponent('هلا، عندي مشكلة في الدخول لمنصة مونتفاي')}" target="_blank" rel="noopener"><span class="ic">${I.msg}</span><div><small class="mut">مشكلة في الإيميل أو الدخول؟</small><b>راسلنا واتساب على 0554627545</b></div></a>
  <p style="text-align:center;margin-top:16px"><a class="mut" href="#home">الصفحة الرئيسية</a> · <a class="lt" href="#${login?'join':'login'}">${login?'ما عندك اشتراك؟ اشترك':'عندك اشتراك؟ ادخل'}</a></p></div>`;
 }
 function wireJoin(login){
@@ -670,7 +670,7 @@ function wireJoin(login){
   if(r!=='ok'){err({bad:'الكود غلط، شيّك عليه',expired:'الكود انتهى، اطلب كود جديد'}[r]);return}
   if(J.name)await SB.from('profiles').update({name:J.name}).eq('email',J.email);
   const d=await addDev();
-  if(d==='full'){await SB.auth.signOut();await sync();mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا.';S.del('J');delete mem.J;location.hash='login';render();return}
+  if(d==='full'){await SB.auth.signOut();await sync();mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا. وإذا ما زبط، راسلنا واتساب على 0554627545.';S.del('J');delete mem.J;location.hash='login';render();return}
   await sync();
   if(subscribed()){S.del('J');delete mem.J;location.hash='courses';render();return}
   if(J.login){S.del('J');delete mem.J;mem.lerr='دخلت بإيميل '+J.email+'، بس ما عليه اشتراك فعّال. اشترك من «ما عندك اشتراك؟ اشترك» تحت.';location.hash='login';render();return}
@@ -689,7 +689,7 @@ function vThanks(){const sb=sub();try{const k='px_'+(sb&&sb.start);if(sb&&+sb.pr
  ${sb?`<div class="card tyc"><b class="lt">${I.check} اشتراك ${esc(sb.plan)} · لين ${dt(sb.until)}</b><p class="mut">فاتورة الدفع توصلك على إيميلك.</p></div>`:''}
  <div class="card tyc tlr"><span class="ic">${I.home}</span><div><small class="mut">رابط الدخول للمنصة... احفظه عندك</small><b dir="ltr">${esc(link.replace(/^https?:\/\//,'').slice(0,40))}</b></div><button class="btn sm" data-copy="${esc(link)}">انسخ</button></div>
  <div class="card tyc"><b>حط المنصة على شاشة جوالك زي التطبيق</b><div class="seg" style="margin:12px 0">${[['iphone','آيفون'],['android','أندرويد'],['pc','كمبيوتر']].map(([k,t])=>`<button data-os="${k}" class="${os===k?'on':''}">${t}</button>`).join('')}</div><ol class="steps">${steps[os].map(x=>`<li>${x}</li>`).join('')}</ol></div>
- <div class="card tyc tlr"><span class="ic">${I.msg}</span><div><small class="mut">عندك سؤال أو مشكلة؟</small><b>اكتبه في المجتمع، أو راسلنا على info@highlink.tech</b></div></div>
+ <a class="card tyc tlr" href="https://wa.me/966554627545?text=${encodeURIComponent('هلا، عندي سؤال عن منصة مونتفاي')}" target="_blank" rel="noopener"><span class="ic">${I.msg}</span><div><small class="mut">عندك سؤال أو مشكلة؟</small><b>اكتبه في المجتمع، أو راسلنا واتساب على 0554627545</b></div></a>
  </div>`}
 
 
@@ -783,7 +783,7 @@ function vHome(){
  <section class="hp-sec" id="faq"><h2>أسئلتكم</h2><p class="mut">لو عندك سؤال ثاني، اسأل المساعد في أي درس مجاني.</p>
  ${[['وش أحتاج عشان أبدأ؟','حساب Claude وجوال أو كمبيوتر. ننصح بباقة Pro لأن أغلب الدروس العملية (Claude Code والأتمتة) تحتاجها، ودرس «حسابك والباقات» يشرح لك وش يناسبك.'],['أنا مبتدئ، تناسبني؟','إيه. تبدأ من «أساسيات Claude»، وكل خطوة قدامك على الشاشة، حتى لو ما عمرك فتحت Claude.'],['الدورات مسجلة ولا مباشرة؟','مسجلة كاملة. تبدأ متى ما تبي، وترجع لها وقت ما تحتاج طول مدة اشتراكك.'],['الدفع شهري ولا سنوي؟','سنوي. ٩٩ ريال دفعة وحدة، وتنفتح لك كل الدورات والكيتات والمجتمع سنة كاملة. وسعر الإطلاق هذا لأول ١٠٠ عضو، وتبقى على سعرك.'],['تنضاف دورات جديدة؟','إيه، كل شهر. وتنفتح لك على نفس اشتراكك بدون ما تدفع زيادة.'],['كيف أدخل المنصة؟','بإيميلك. يوصلك كود وتدخل بدون كلمة مرور.'],['كم جهاز أقدر أدخل منه؟','جهازين.'],['أقدر أسترجع فلوسي؟','إيه. خلال ١٥ يوم من الدفع ترجع لك فلوسك كاملة. التفاصيل في <a href="https://highlink.tech/monetify" target="_blank" rel="noopener">سياسة الاسترجاع</a>.']].map(([q,a])=>`<details class="ax"><summary><b>${q}</b></summary><p class="mut" style="padding:0 18px 16px;line-height:1.8">${a}</p></details>`).join('')}</section>
  <section class="hp-end"><h2>ابدأ اليوم، وبعد شهر شوف وين صرت</h2>${cta}</section>
- <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://highlink.tech/monetify" target="_blank" rel="noopener">الأسعار وسياسة الاسترجاع</a><a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a><a href="https://highlink.tech/privacy.html" target="_blank" rel="noopener">الخصوصية</a><a href="#login">عندك اشتراك؟ ادخل</a></span></footer><div class="stickycta"><div><b>٩٩ ريال بالسنة</b><small>العرض حتى ٣١ يناير · ضمان ١٥ يوم</small></div><a class="btn p" href="#join">اشترك الحين</a></div></div>`;
+ <footer class="hp-foot"><span>Monetify by Nuha · تابع لهاي لينك</span><span style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://wa.me/966554627545" target="_blank" rel="noopener">الدعم واتساب 0554627545</a><a href="https://highlink.tech/monetify" target="_blank" rel="noopener">الأسعار وسياسة الاسترجاع</a><a href="https://highlink.tech/terms.html" target="_blank" rel="noopener">الشروط والأحكام</a><a href="https://highlink.tech/privacy.html" target="_blank" rel="noopener">الخصوصية</a><a href="#login">عندك اشتراك؟ ادخل</a></span></footer><div class="stickycta"><div><b>٩٩ ريال بالسنة</b><small>العرض حتى ٣١ يناير · ضمان ١٥ يوم</small></div><a class="btn p" href="#join">اشترك الحين</a></div></div>`;
 }
 
 /* demo player: stands in for the Bunny video until lessons are uploaded */
@@ -872,7 +872,7 @@ function render(){
  if(h!==lastH)window.scrollTo(0,0);lastH=h;
 }
 addEventListener('hashchange',render);document.addEventListener('click',e=>{const bp=$('#bellPanel');if(bp&&!bp.hidden&&!bp.contains(e.target))bp.hidden=true});
-sync().then(ok=>{if(ok)SB.rpc('register_device',{p_device:devId(),p_label:devLabel()}).then(({data})=>{if(data==='full'){SB.auth.signOut().then(sync).then(()=>{mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا.';location.hash='login';render()})}})}).finally(()=>{render();payReturn()});
+sync().then(ok=>{if(ok)SB.rpc('register_device',{p_device:devId(),p_label:devLabel()}).then(({data})=>{if(data==='full'){SB.auth.signOut().then(sync).then(()=>{mem.lerr='حسابك مفتوح على جهازين. اطلع من واحد منهم من صفحة «حسابي»، وبعدها ادخل هنا. وإذا ما زبط، راسلنا واتساب على 0554627545.';location.hash='login';render()})}})}).finally(()=>{render();payReturn()});
 }
 </script>
 </body>
