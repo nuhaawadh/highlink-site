@@ -32,7 +32,7 @@ h1,h2,h3{line-height:1.2;margin:0}p{margin:0}
 .ab-p{font-size:17px;line-height:1.9;color:var(--mut);margin:0 0 14px}
 .ab-stats{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;border-top:1px solid var(--line,#E3E7EF);margin:28px 0 24px;padding-top:26px}
 .ab-stats b{display:block;font-size:38px;font-weight:900;line-height:1.2}.ab-stats span{color:var(--mut);font-size:15px}
-@media(min-width:720px){.ab-stats{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:720px){.ab-stats{grid-template-columns:repeat(3,1fr)}}
 .ab-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 .ab-tags span{background:var(--card,#fff);border:1px solid var(--line,#E3E7EF);border-radius:999px;padding:9px 16px;font-size:15px}
 .ab-q{border-right:4px solid #A8E85C;margin:0 0 30px;padding:4px 18px 4px 0;font-size:26px;font-weight:900;line-height:1.6}
@@ -791,7 +791,7 @@ function vAbout(){
  <p class="ab-lead">أشتغل في تقنية المعلومات من أكثر من ٩ سنوات، ومعي ماجستير تقنية معلومات وشهادات في الذكاء الاصطناعي، وعضو محترف بجمعية الذكاء الاصطناعي. وأدير مشاريعي اليوم بنفسي، وفريقي كله ذكاء اصطناعي.</p>
  <p class="ab-p">في مونتفاي ما أشرح لك نظريات وبس. أوريك كيف تبني بيدك أتمتة وإيجنت وموقع ومحتوى بهوية براندك، خطوة بخطوة، لين يصير الذكاء الاصطناعي يشتغل عنك.</p>
  <p class="ab-p">هدفي إنك تطلع من كل درس وأنت مطبّق، مو بس فاهم.</p>
- <div class="ab-stats"><div><b>+٩</b><span>سنوات خبرة</span></div><div><b>${AR(COURSES.length)}</b><span>دورة</span></div><div><b>${AR(nL)}</b><span>درس</span></div><div><b>ماجستير</b><span>تقنية معلومات</span></div></div>
+ <div class="ab-stats"><div><b>+٩</b><span>سنوات خبرة</span></div><div><b>+٣٢٠</b><span>متدرب درّبتهم حضوريًا</span></div><div><b>٥/٥</b><span>تقييم المتدربين</span></div><div><b>${AR(COURSES.length)}</b><span>دورة</span></div><div><b>${AR(nL)}</b><span>درس</span></div><div><b>ماجستير</b><span>تقنية معلومات</span></div></div>
  <div class="ab-tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div>
  <blockquote class="ab-q">«ما يلزم تكون تقني، يلزم بس تفتحه كل يوم.»</blockquote>
  <a class="btn p big" href="${me()&&subscribed()?'#courses':'#home'}">تصفّح الدورات</a>
