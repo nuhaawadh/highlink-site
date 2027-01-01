@@ -401,7 +401,7 @@ const NAV=[['courses','دوراتي',I.home],['assistant','المساعد',I.bot
 const TABS=[['courses','دوراتي'],['assistant','المساعد'],['community','المجتمع'],['tools','المهارات'],['news','الأخبار']];
 const unread=()=>NOTIFS.filter(n=>!G('seen',[]).includes(n.id)).length;
 const newsDot=()=>NEWS.some(n=>!G('seenNews',[]).includes(n.id));
-const topActs=()=>{const u=me();const k=unread();return `<div class="acts"><button class="ib" id="bellBtn" aria-label="التنبيهات">${I.bell}${k?`<b class="badge">${AR(k)}</b>`:''}</button><button class="ib" id="thBtn" aria-label="شكل المنصة">${I.moon}</button><a class="av" href="#account" aria-label="حسابي">${esc((u?.name||'؟')[0])}</a></div>`};
+const topActs=()=>{const u=me();const k=unread();return `<div class="acts">${u?.admin?`<a class="ib" href="#stats" aria-label="لوحة التحكم" title="لوحة التحكم" style="display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></a>`:''}<button class="ib" id="bellBtn" aria-label="التنبيهات">${I.bell}${k?`<b class="badge">${AR(k)}</b>`:''}</button><button class="ib" id="thBtn" aria-label="شكل المنصة">${I.moon}</button><a class="av" href="#account" aria-label="حسابي">${esc((u?.name||'؟')[0])}</a></div>`};
 function shell(active,body){
  const u=me();
  return `<div class="shell"><aside class="side"><div class="side-top"><a class="brand" href="#courses"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a></div>${topActs()}
@@ -853,6 +853,7 @@ function wireAdmin(){
 setInterval(()=>{if(me()&&document.visibilityState==='visible')SB.rpc('register_device',{p_device:devId(),p_label:devLabel()})},60000);
 setInterval(()=>{const g=$('#admGrant');if(location.hash==='#stats'&&document.visibilityState==='visible'&&!(g&&g.e.value))loadStats()},60000);
 
+if(/^\/(stats|admin)\/?$/.test(location.pathname))history.replaceState(null,'','/#stats');
 function render(){
  const h=(location.hash.slice(1)||'courses');const [v,a,b]=h.split('-');const app=$('#app');
  const ok=me()&&subscribed();const open=['home','join','login','thanks','course','lesson'];
