@@ -451,7 +451,7 @@ function vLesson(id,n){
  const prompt=ap.prompt||`أبغاك تساعدني أطبق درس «${l.t}» على مشروعي.\nمشروعي هو: ...\nابدأ بسؤالي عن اللي تحتاجه، وبعدها نفذ معي خطوة خطوة.`;
  return shell('courses',`<div class="lnav" style="margin-top:0"><a class="btn sm g" href="#course-${id}">${I.prev}${esc(c.title)}</a><span class="chip">درس ${AR(n)} من ${AR(c.lessons.length)}</span></div>
  <div class="lw"><div>
-  ${l.v?`<div class="vid real" id="vid" data-sec="${l.sec}">${l.b?`<iframe id="rv" src="https://iframe.mediadelivery.net/embed/847880/${l.b}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video id="rv" src="${l.v}" poster="${l.poster}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`}<span class="wm">${esc(me().email)}</span></div>`:`<div class="vid" id="vid" data-sec="${l.sec}"><span class="wm">${esc(me().email)}</span><div class="seg-now" id="segNow"></div><button class="pl" id="playBtn" aria-label="تشغيل">${I.play}</button>
+  ${l.v?`<div class="vid real" id="vid" data-sec="${l.sec}">${l.b?`<iframe id="rv" src="about:blank" data-g="${l.b}" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video id="rv" src="${l.v}" poster="${l.poster}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`}<span class="wm">${esc(me().email)}</span></div>`:`<div class="vid" id="vid" data-sec="${l.sec}"><span class="wm">${esc(me().email)}</span><div class="seg-now" id="segNow"></div><button class="pl" id="playBtn" aria-label="تشغيل">${I.play}</button>
   <div class="ctl"><span id="tNow">٠٠:٠٠</span><div class="tline" id="tl"><i id="tFill"></i>${moments(l).map(([t])=>`<b style="right:${t/l.sec*100}%"></b>`).join('')}</div><span>${mmss(l.sec)}</span></div></div>`}
   <div class="mo">${moments(l).map(([t,x])=>`<button class="seek" data-seek="${t}">${I.play}${esc(x)} <span>${mmss(t)}</span></button>`).join('')}</div>
   <h1 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:18px 0 6px">${esc(l.t)}</h1>
@@ -590,7 +590,7 @@ function vNews(){
 function vNewsItem(id){
  const n=NEWS.find(x=>x.id===id);if(!n)return vNews();const sn=new Set(G('seenNews',[]));sn.add(id);P('seenNews',[...sn]);const c=C(n.course);
  return shell('news',`<a class="btn sm g" href="#news">${I.prev}الأخبار</a><div class="lw" style="margin-top:16px"><div>
- ${(n.g||(window.BUNNY||{})[n.b])?`<div class="vid real"><iframe src="https://iframe.mediadelivery.net/embed/847880/${n.g||BUNNY[n.b]}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe></div>`:`<div class="vid" style="background:#0b1120 url(v/${n.id}.jpg) center/cover"><span class="cap">الفيديو يجهز قريب</span></div>`}
+ ${(n.g||(window.BUNNY||{})[n.b])?`<div class="vid real"><iframe src="about:blank" data-g="${n.g||BUNNY[n.b]}" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe></div>`:`<div class="vid" style="background:#0b1120 url(v/${n.id}.jpg) center/cover"><span class="cap">الفيديو يجهز قريب</span></div>`}
  <div class="ns" style="margin-top:16px"><i style="background:${n.c}"></i><b>${esc(n.src)}</b><small>${esc(n.ago)}</small></div><h1 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:8px 0 18px">${esc(n.t)}</h1>
  ${n.url?`<a class="mut" href="${esc(n.url)}" target="_blank" rel="noopener" style="display:inline-block;margin:-8px 0 16px;font-size:14px">المصدر: ${esc(n.srcName||n.src)}</a>`:''}
  <section class="card" style="margin-bottom:14px"><h2 class="h2s">وش صار؟</h2><p>${esc(n.what)}</p>${n.pts?`<ul style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">${n.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${n.tip?`<p class="mut" style="margin-top:10px">${esc(n.tip)}</p>`:''}</section>
@@ -684,7 +684,7 @@ function vThanks(){const sb=sub();try{const k='px_'+(sb&&sb.start);if(sb&&+sb.pr
  return `<div class="auth ty"><a class="brand" href="#courses"><span class="mark">M</span><span>مونتفاي<small>Monetify by Nuha</small></span></a>
  <div style="text-align:center"><span class="okc">${I.check}</span><h1>شكرًا لاشتراكك</h1><p class="mut">اشتراكك انفتح... وكل الدورات صارت لك.</p></div>
  <div class="alert"><span class="ap">${I.play}</span><div><b>مهم... شوف الفيديو كامل</b><small>قبل ما تقفل هذي الصفحة</small></div></div>
- ${(window.BUNNY||{}).welcome?`<iframe class="wv" src="https://iframe.mediadelivery.net/embed/847880/${BUNNY.welcome}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0;margin-top:12px" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video class="wv" src="welcome.mp4" poster="welcome.jpg" controls playsinline preload="metadata" style="margin-top:12px"></video>`}
+ ${(window.BUNNY||{}).welcome?`<iframe class="wv" src="about:blank" data-g="${BUNNY.welcome}" style="width:100%;aspect-ratio:16/9;border:0;margin-top:12px" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video class="wv" src="welcome.mp4" poster="welcome.jpg" controls playsinline preload="metadata" style="margin-top:12px"></video>`}
  <a class="btn p" style="width:100%;margin:14px 0" href="#courses">ادخل على دروسك</a>
  ${sb?`<div class="card tyc"><b class="lt">${I.check} اشتراك ${esc(sb.plan)} · لين ${dt(sb.until)}</b><p class="mut">فاتورة الدفع توصلك على إيميلك.</p></div>`:''}
  <div class="card tyc tlr"><span class="ic">${I.home}</span><div><small class="mut">رابط الدخول للمنصة... احفظه عندك</small><b dir="ltr">${esc(link.replace(/^https?:\/\//,'').slice(0,40))}</b></div><button class="btn sm" data-copy="${esc(link)}">انسخ</button></div>
@@ -749,7 +749,7 @@ function vGLesson(id,n){
  const X=(window.LX||{})[id+'-'+n];
  return gshell(`<div class="lnav" style="margin-top:0"><a class="btn sm g" href="#course-${id}">${I.prev}${esc(c.title)}</a><span class="chip lt">درس مجاني ${AR(n)} من ${AR(FREE_N)}</span></div>
  <div class="lw"><div>
-  <div class="vid real" id="vid" data-sec="${l.sec}">${l.b?`<iframe id="rv" src="https://iframe.mediadelivery.net/embed/847880/${l.b}?autoplay=false&preload=true&responsive=true" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video id="rv" src="${l.v}" poster="${l.poster||''}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`}</div>
+  <div class="vid real" id="vid" data-sec="${l.sec}">${l.b?`<iframe id="rv" src="about:blank" data-g="${l.b}" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`:`<video id="rv" src="${l.v}" poster="${l.poster||''}" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>`}</div>
   <div class="mo">${moments(l).map(([t,x])=>`<button class="seek" data-seek="${t}">${I.play}${esc(x)} <span>${mmss(t)}</span></button>`).join('')}</div>
   <h1 style="font-size:clamp(22px,3vw,30px);font-weight:800;margin:18px 0 6px">${esc(l.t)}</h1><p class="mut">${esc(c.title)}</p>
   <div class="lnav">${n>1?`<a class="btn g" href="#lesson-${id}-${n-1}">${I.prev}السابق</a>`:'<span></span>'}${nx?`<a class="btn p" href="#lesson-${id}-${nx}">الدرس المجاني الثاني${I.next}</a>`:`<a class="btn p" href="#join">كمّل الدورة، اشترك${I.next}</a>`}</div>
@@ -854,6 +854,21 @@ setInterval(()=>{if(me()&&document.visibilityState==='visible')SB.rpc('register_
 setInterval(()=>{const g=$('#admGrant');if(location.hash==='#stats'&&document.visibilityState==='visible'&&!(g&&g.e.value))loadStats()},60000);
 
 if(/^\/(stats|admin)\/?$/.test(location.pathname))history.replaceState(null,'','/#stats');
+/* Bunny: every embed asks the server for a short-lived signed URL */
+const VT={};
+async function signVids(){
+ const fs=[...document.querySelectorAll('iframe[data-g]')];if(!fs.length)return;
+ for(const f of fs){
+  const g=f.dataset.g;if(!g||f.dataset.s)continue;f.dataset.s=1;
+  const c=VT[g];if(c&&c.x>Date.now()){f.src=c.u;continue}
+  try{
+   const {data,error}=await SB.functions.invoke('video-token',{body:{g}});
+   if(data&&data.url){VT[g]={u:data.url,x:Date.now()+3*3600e3};if(f.isConnected)f.src=data.url}
+   else if(error&&error.context&&error.context.status===403){f.outerHTML='<div class="vid" style="display:grid;place-items:center;aspect-ratio:16/9"><p class="mut">هذا الدرس للمشتركين</p></div>'}
+   else if(f.isConnected){f.src='https://iframe.mediadelivery.net/embed/847880/'+g+'?autoplay=false&preload=true&responsive=true'}
+  }catch(e){if(f.isConnected)f.src='https://iframe.mediadelivery.net/embed/847880/'+g+'?autoplay=false&preload=true&responsive=true'}
+ }
+}
 function render(){
  const h=(location.hash.slice(1)||'courses');const [v,a,b]=h.split('-');const app=$('#app');
  const ok=me()&&subscribed();const open=['home','join','login','thanks','course','lesson'];
@@ -884,6 +899,7 @@ function render(){
  $('#renew')&&($('#renew').onclick=()=>api.pay());
  runOrb();
  if(v==='stats'&&me()?.admin)loadStats();
+ signVids();
  v==='lesson'?wirePlayer(a,+b):wirePlayer();
  $('#doneBtn')&&($('#doneBtn').onclick=()=>{const c=C(a),n=+b;markDone(a,n);P('pts',G('pts',0)+1);const nx=c.lessons[n];location.hash=nx?`lesson-${a}-${nx.n}`:`course-${a}`;if(!nx)toast('خلّصت الدورة')});
  if(h!==lastH)window.scrollTo(0,0);lastH=h;
