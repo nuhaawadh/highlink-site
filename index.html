@@ -829,13 +829,29 @@ async function loadStats(){
  ${kpi(on.length,'متصل الحين','آخر ٣ دقايق')}${kpi(d.active_subs,'اشتراك فعّال',AR(d.paid_subs)+' دافع · '+AR(d.free_subs)+' مجاني')}${kpi(d.new_subs_7d,'اشتراك جديد','آخر ٧ أيام')}${kpi(d.active_24h,'دخلوا اليوم','آخر ٢٤ ساعة')}${kpi(d.active_7d,'دخلوا هالأسبوع','آخر ٧ أيام')}${kpi(d.revenue_30d,'ريال','دخل آخر ٣٠ يوم')}</div>
  <section class="card" style="margin-bottom:18px"><h3 style="margin-bottom:10px">متصلين الحين</h3>${on.length?on.map(o=>`<div class="row"><b>${esc(o.name||o.email)}</b><small class="mut">${ago(o.last_seen)}</small></div>`).join(''):'<p class="mut">ما فيه أحد متصل هاللحظة.</p>'}</section>
  <section class="card" style="margin-bottom:18px"><h3 style="margin-bottom:10px">أكثر الدروس اللي خلصوها</h3>${(d.top_lessons||[]).length?d.top_lessons.map(t=>`<div class="row"><span>${ln(t.course,t.lesson)}</span><b>${AR(t.n)}</b></div>`).join(''):'<p class="mut">لسه ما أحد خلّص درس.</p>'}</section>
- <section class="card"><h3 style="margin-bottom:10px">الأعضاء (${AR((d.members||[]).length)})</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:right;color:var(--mut)"><th style="padding:8px">العضو</th><th style="padding:8px">الاشتراك</th><th style="padding:8px">ينتهي</th><th style="padding:8px">آخر دخول</th><th style="padding:8px">دروس</th></tr></thead><tbody>
- ${(d.members||[]).map(m=>{const act=m.until&&Date.parse(m.until)>Date.now();return `<tr style="border-top:1px solid var(--ln)"><td style="padding:8px"><b>${esc(m.name||'-')}</b><small class="mut" style="display:block" dir="ltr">${esc(m.email||'')}</small></td><td style="padding:8px">${act?(m.price>0?'دافع':'مجاني'):'<span class="mut">بدون</span>'}</td><td style="padding:8px">${dt(m.until)}</td><td style="padding:8px">${ago(m.last_seen)}</td><td style="padding:8px">${AR(m.lessons_done)}</td></tr>`}).join('')}</tbody></table></div></section>
+ <section class="card" style="margin-bottom:18px"><h3 style="margin-bottom:10px">تفعيل اشتراك مجاني</h3><form id="admGrant" style="display:flex;gap:8px;flex-wrap:wrap"><input name="e" type="email" required placeholder="إيميل العضو" dir="ltr" style="flex:1;min-width:200px"><select name="d" style="width:auto"><option value="365">سنة</option><option value="30">شهر</option><option value="90">٣ شهور</option></select><button class="btn p" type="submit">فعّل مجانًا</button></form><small class="mut" style="display:block;margin-top:6px">العضو لازم يكون دخل المنصة مرة وحدة على الأقل.</small></section>
+ <section class="card"><h3 style="margin-bottom:10px">الأعضاء (${AR((d.members||[]).length)})</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:right;color:var(--mut)"><th style="padding:8px">العضو</th><th style="padding:8px">الاشتراك</th><th style="padding:8px">ينتهي</th><th style="padding:8px">آخر دخول</th><th style="padding:8px">دروس</th><th style="padding:8px">تحكم</th></tr></thead><tbody>
+ ${(d.members||[]).map(m=>{const act=m.until&&Date.parse(m.until)>Date.now();return `<tr style="border-top:1px solid var(--ln)"><td style="padding:8px"><b>${esc(m.name||'-')}</b><small class="mut" style="display:block" dir="ltr">${esc(m.email||'')}</small></td><td style="padding:8px">${act?(m.price>0?'دافع':'مجاني'):'<span class="mut">بدون</span>'}</td><td style="padding:8px">${dt(m.until)}</td><td style="padding:8px">${ago(m.last_seen)}</td><td style="padding:8px">${AR(m.lessons_done)}</td><td style="padding:8px;white-space:nowrap"><button class="btn sm g" data-adm="grant" data-em="${esc(m.email||'')}">+ سنة</button> ${act?`<button class="btn sm g" data-adm="end" data-em="${esc(m.email||'')}">إنهاء</button> `:''}<button class="btn sm g" data-adm="dev" data-em="${esc(m.email||'')}">مسح الأجهزة</button></td></tr>`}).join('')}</tbody></table></div></section>
  <small class="mut" style="display:block;margin-top:10px">آخر تحديث: ${new Date().toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}</small>`;
+ wireAdmin();
+}
+async function admDo(kind,email,days){
+ const fn={grant:'admin_grant_free',end:'admin_end_sub',dev:'admin_reset_devices'}[kind];
+ const msg={grant:'تفعيل اشتراك مجاني لـ ',end:'إنهاء اشتراك ',dev:'مسح أجهزة '}[kind]+email+'؟';
+ if(!confirm(msg))return;
+ const args=kind==='grant'?{p_email:email,p_days:+days||365}:{p_email:email};
+ const {data,error}=await SB.rpc(fn,args);
+ if(error){toast('ما زبط، جرّبي مرة ثانية');return}
+ if(data&&data.ok===false){toast(data.reason==='nouser'?'هذا الإيميل ما دخل المنصة للحين':'ما زبط');return}
+ toast(kind==='grant'?'تفعّل الاشتراك':kind==='end'?'انقفل الاشتراك':'انمسحت الأجهزة');loadStats();
+}
+function wireAdmin(){
+ const f=$('#admGrant');if(f)f.onsubmit=e=>{e.preventDefault();admDo('grant',f.e.value.trim().toLowerCase(),f.d.value)};
+ document.querySelectorAll('[data-adm]').forEach(b=>b.onclick=()=>admDo(b.dataset.adm,b.dataset.em,365));
 }
 /* heartbeat: keeps "online now" accurate */
 setInterval(()=>{if(me()&&document.visibilityState==='visible')SB.rpc('register_device',{p_device:devId(),p_label:devLabel()})},60000);
-setInterval(()=>{if(location.hash==='#stats'&&document.visibilityState==='visible')loadStats()},60000);
+setInterval(()=>{const g=$('#admGrant');if(location.hash==='#stats'&&document.visibilityState==='visible'&&!(g&&g.e.value))loadStats()},60000);
 
 function render(){
  const h=(location.hash.slice(1)||'courses');const [v,a,b]=h.split('-');const app=$('#app');
