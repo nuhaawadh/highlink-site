@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابنِ موظف يرد على عملائك · برنامج مباشر من مونتفاي</title>
+<meta name="description" content="برنامج مباشر أونلاين على سبتين مع نهى عوض: تبني موظف ذكي يرد على عملاء مشروعك، خطوة بخطوة. 12 مقعد، ومعه اشتراك مونتفاي سنة كاملة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0E1A;--s1:#10162A;--s2:#161D33;--ln:#232B42;--ink:#F4F6FA;--mut:#A4ACBC;--lime:#A8E85C;--on:#0A0E1A;--red:#FF6B6B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.w{max-width:680px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:20px 0}
+.m{width:38px;height:38px;border-radius:11px;background:var(--lime);color:var(--on);display:grid;place-items:center;font-weight:900;font-size:24px;line-height:1;padding-top:3px}
+.top b{font-size:20px;font-weight:800}
+.chip{display:inline-block;background:var(--s2);color:var(--lime);font-weight:800;font-size:15px;padding:6px 16px 4px;border-radius:999px;border:1px solid var(--ln)}
+.hero{padding:20px 0 32px}
+.hero h1{font-size:40px;font-weight:900;margin:16px 0 14px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:19px;color:var(--mut)}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--lime);color:var(--on);font-weight:800;font-size:20px;text-align:center;text-decoration:none;padding:16px 20px 13px;border-radius:14px}
+.btn:disabled{opacity:.6;cursor:default}
+.seats{margin-top:12px;text-align:center;color:var(--mut);font-size:15px}
+.seats b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.fact{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.fact small{display:block;color:var(--mut);font-size:14px}
+.fact b{display:block;font-size:19px;font-weight:800;line-height:1.4}
+section{padding:32px 0;border-top:1px solid var(--ln)}
+h2{font-size:26px;font-weight:900;margin-bottom:16px}
+.li{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.li:last-child{margin-bottom:0}
+.n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--on);display:grid;place-items:center;font-weight:900;padding-top:3px}
+.li b{display:block;font-weight:800}
+.li div span{color:var(--mut)}
+.note{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:16px;color:var(--mut);font-size:15.5px;margin-top:20px}
+.who{display:flex;gap:16px;align-items:center}
+.who .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--s2);border:1px solid var(--ln);display:grid;place-items:center;font-weight:900;font-size:28px;color:var(--lime);padding-top:4px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:22px 20px}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.price b{font-size:56px;font-weight:900;line-height:1}
+.price span{font-size:20px;font-weight:700}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+input{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:13px 14px 10px;font-size:17px}
+input::placeholder{color:#6B7488}
+.err{color:var(--red);font-size:15px;min-height:26px;margin-top:10px}
+.fine{color:var(--mut);font-size:14px;text-align:center;margin-top:12px}
+footer{padding:28px 0 48px;border-top:1px solid var(--ln);color:var(--mut);font-size:15px;text-align:center}
+#ov{position:fixed;inset:0;z-index:99;background:rgba(5,8,16,.78);display:none;align-items:center;justify-content:center;padding:16px}
+#ov .box{background:#fff;color:#111;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px;border-radius:16px}
+#ov .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#ov .hd b{font-size:18px;line-height:1.4}
+#ov .x{font-size:24px;background:none;border:0;cursor:pointer;color:#111;padding:0 6px}
+#wait{position:fixed;inset:0;z-index:100;background:rgba(10,14,26,.96);display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;font-size:20px;font-weight:700;text-align:center;padding:20px}
+.sp{width:46px;height:46px;border:4px solid rgba(255,255,255,.2);border-top-color:var(--lime);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.done{text-align:center;padding:56px 0}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto 20px}
+.done h1{font-size:34px;font-weight:900;margin-bottom:12px}
+.done p{color:var(--mut);margin-bottom:10px}
+@media(max-width:420px){.hero h1{font-size:34px}.fact{padding:14px 12px}.fact b{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="top"><span class="m">M</span><b>مونتفاي</b></div>
+
+ <main id="page">
+  <div class="hero">
+   <span class="chip">برنامج مباشر · سبتين</span>
+   <h1>ابنِ موظف يرد على عملائك <em>وأنت نايم</em></h1>
+   <p class="lead">عميل يراسلك الساعة 11 بالليل، والصبح تلقاه اشترى من غيرك. في هالبرنامج نبني مع بعض موظف ذكي يرد بنفس الدقيقة، بلهجتك، ويعرف أسعارك.</p>
+   <div class="facts">
+    <div class="fact"><small>متى</small><b>السبت 16 والسبت 23 يناير</b></div>
+    <div class="fact"><small>وين</small><b>أونلاين ومباشر</b></div>
+    <div class="fact"><small>المقاعد</small><b>12 مقعد بس</b></div>
+    <div class="fact"><small>معه</small><b>اشتراك مونتفاي سنة كاملة</b></div>
+   </div>
+   <a class="btn" href="#book" style="margin-top:24px">احجز مقعدك</a>
+   <p class="seats" id="seats1">&nbsp;</p>
+  </div>
+
+  <section>
+   <h2>وش تطلع فيه</h2>
+   <div class="li"><span class="n">1</span><div><b>موظف ذكي يجاوب من معلومات مشروعك</b><span>أسعارك، خدماتك، أوقاتك، وطريقة كلامك مع عملائك.</span></div></div>
+   <div class="li"><span class="n">2</span><div><b>تجرّبه برسائل حقيقية قدامك</b><span>تكتب له مثل ما يكتب العميل، وتشوفه يرد وتعدّل عليه لين يعجبك.</span></div></div>
+   <div class="li"><span class="n">3</span><div><b>خطوات ربطه بواتساب مشروعك</b><span>نمشي عليها مع بعض، وتكمّلها على رقمك.</span></div></div>
+   <p class="note">للأمانة: تفعيل الرد على رقم واتساب مشروعك يحتاج موافقة من ميتا على الرقم، وهذي تاخذ وقتها وما نقدر نضمنها داخل البرنامج. اللي نضمنه إن موظفك يشتغل ويرد قدامك قبل ما نخلص.</p>
+  </section>
+
+  <section>
+   <h2>لمين هالبرنامج</h2>
+   <div class="li"><span class="n">✓</span><div><b>صاحب مشروع يجيه عملاء على الرسائل</b><span>متجر، مكتب عقار، صالون، عيادة، كافيه، أو أي خدمة.</span></div></div>
+   <div class="li"><span class="n">✓</span><div><b>ما تحتاج خبرة تقنية</b><span>كل خطوة نسويها على الشاشة، وأنت تطبّق معنا.</span></div></div>
+  </section>
+
+  <section>
+   <h2>وش معه</h2>
+   <div class="li"><span class="n">+</span><div><b>اشتراك مونتفاي سنة كاملة</b><span>كل الدورات، وكل شهر دورة جديدة، وكل يوم أخبار الذكاء الاصطناعي وكيف تطبّقها.</span></div></div>
+  </section>
+
+  <section>
+   <h2>مين يقدّمه</h2>
+   <div class="who"><span class="av">ن</span><div><b style="font-weight:800;font-size:19px">نهى عوض</b><br><span style="color:var(--mut)">ماجستير تقنية معلومات، ودرّبت أكثر من 320 متدرب حضوريًا.</span></div></div>
+  </section>
+
+  <section id="book">
+   <h2>احجز مقعدك</h2>
+   <div class="card">
+    <div class="price"><b id="amt">399</b><span>ريال</span></div>
+    <p style="color:var(--mut)">البرنامج كامل على سبتين، ومعه اشتراك مونتفاي سنة.</p>
+    <form id="f" novalidate>
+     <label for="nm">الاسم</label><input id="nm" name="name" autocomplete="name" maxlength="80" placeholder="اسمك الكريم" required>
+     <label for="em">الإيميل</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@example.com" required>
+     <label for="ph">الجوال (اختياري)</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" maxlength="16" placeholder="05xxxxxxxx">
+     <p class="err" id="er" role="alert"></p>
+     <button class="btn" id="go" type="submit">كمّل للدفع</button>
+    </form>
+    <p class="seats" id="seats2">&nbsp;</p>
+    <p class="fine">الدفع عن طريق ميسّر: Apple Pay، مدى، فيزا، ماستركارد. رابط الحضور والوقت يوصلونك على الإيميل.</p>
+   </div>
+  </section>
+ </main>
+
+ <main id="done" class="done" style="display:none">
+  <div class="ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0A0E1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5L20 6.5"/></svg></div>
+  <h1>انحجز مقعدك</h1>
+  <p>السبت 16 والسبت 23 يناير، أونلاين ومباشر.</p>
+  <p id="dn2">رابط الحضور والوقت يوصلونك على الإيميل قبل البرنامج.</p>
+  <p>واشتراكك في مونتفاي تفعّل لسنة كاملة، تقدر تبدأ الدورات من الحين.</p>
+  <a class="btn" href="/" style="margin-top:22px">ادخل منصة مونتفاي</a>
+ </main>
+
+ <footer>عندك سؤال؟ راسلنا واتساب على <a href="https://wa.me/966554627545" dir="ltr">0554627545</a><br>مونتفاي من هاي لينك</footer>
+</div>
+
+<div id="ov" role="dialog" aria-modal="true"><div class="box"><div class="hd"><b id="ovt">حجز مقعد</b><button type="button" class="x" id="ovx" aria-label="إغلاق">×</button></div><div class="mysr-form"></div><p style="font-size:12px;color:#666;margin-top:8px">الدفع عن طريق ميسّر.</p></div></div>
+<div id="wait" role="status"><div class="sp"></div><div>وصلنا دفعك، نحجز مقعدك الحين…</div></div>
+
+<script src="../supabase.js"></script>
+<script src="../pixels.js"></script>
+<script>
+const SB=window.supabase.createClient('https://bdrespogxbpifquqnshi.supabase.co','sb_publishable_jbFrCxKKLiAjegLY_r1bqQ_lmQHRZ6k');
+const $=i=>document.getElementById(i),WA='راسلنا واتساب على 0554627545';
+const fn=b=>SB.functions.invoke('moyasar',{body:b}).then(r=>r.data).catch(()=>null);
+let CFG=null;
+function seats(d){
+ const t=!d?'':d.sold_out?'اكتملت المقاعد. '+WA+' وندخّلك قائمة الانتظار.':'باقي <b>'+d.seats_left+'</b> من 12 مقعد';
+ $('seats1').innerHTML=t||'&nbsp;';$('seats2').innerHTML=t||'&nbsp;';
+ if(d&&d.amount)$('amt').textContent=(d.amount/100).toLocaleString('en');
+ if(d&&d.sold_out){$('go').disabled=true;$('go').textContent='اكتملت المقاعد'}
+}
+function payLib(){if(window.Moyasar)return Promise.resolve();return new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.moyasar.com/mpf/1.15.0/moyasar.css';document.head.appendChild(l);const x=document.createElement('script');x.src='https://cdn.moyasar.com/mpf/1.15.0/moyasar.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+$('ovx').onclick=()=>{$('ov').style.display='none'};
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const er=$('er'),go=$('go');er.textContent='';
+ const name=$('nm').value.trim(),email=$('em').value.trim().toLowerCase(),phone=$('ph').value.trim();
+ if(name.length<2){er.textContent='اكتب اسمك';$('nm').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){er.textContent='تأكد من الإيميل';$('em').focus();return}
+ go.disabled=true;go.textContent='لحظة…';
+ try{
+  const h=await fn({a:'live_hold',name,email,phone});
+  if(!h||!h.ok){er.textContent=h&&h.err==='sold_out'?'اكتملت المقاعد. '+WA:h&&h.err==='already'?'هالإيميل حاجز مقعد من قبل. لو تحتاج شي '+WA:'صار خطأ، جرّب مرة ثانية أو '+WA;return}
+  const d=await fn({a:'cfg',product:'live'});
+  if(!d||!d.ok){seats(d);er.textContent=d&&d.sold_out?'اكتملت المقاعد. '+WA:'الدفع مو متاح الحين. '+WA;return}
+  CFG=d;window.track&&track('checkout',{value:d.amount/100});
+  await payLib();
+  $('ovt').textContent='حجز مقعد · '+(d.amount/100).toLocaleString('en')+' ريال';
+  $('ov').querySelector('.mysr-form').innerHTML='';$('ov').style.display='flex';
+  Moyasar.init({element:'#ov .mysr-form',language:'ar',amount:d.amount,currency:'SAR',description:'برنامج ابنِ موظف يرد على عملائك (مباشر) مع اشتراك مونتفاي السنوي',
+   publishable_api_key:d.pk,callback_url:location.origin+'/live/?pay=1',methods:['creditcard','applepay'],supported_networks:['mada','visa','mastercard'],
+   apple_pay:{country:'SA',label:'Monetify',validate_merchant_url:'https://api.moyasar.com/v1/applepay/initiate'},
+   metadata:{platform:'monetify',guest:'1',product:'live',email,name:name.slice(0,80)}});
+ }catch(x){er.textContent='صار خطأ، جرّب مرة ثانية أو '+WA}
+ finally{if(!(CFG===null&&$('go').textContent==='اكتملت المقاعد')){go.disabled=false;go.textContent='كمّل للدفع'}}
+});
+async function payReturn(){
+ const q=new URLSearchParams(location.search);if(!q.get('pay')||!q.get('id'))return false;
+ const id=q.get('id'),st=q.get('status');history.replaceState(null,'',location.pathname+'#book');
+ if(st!=='paid'){$('er').textContent='ما تمت عملية الدفع'+(q.get('message')?': '+q.get('message'):'')+'. جرّب مرة ثانية.';return false}
+ $('wait').style.display='flex';
+ let d=null;for(let t=0;t<3&&!(d&&d.ok);t++){d=await fn({a:'confirm_guest',id});if(!(d&&d.ok))await new Promise(x=>setTimeout(x,1500))}
+ $('wait').style.display='none';
+ if(d&&d.ok){
+  if(d.token_hash){try{await SB.auth.verifyOtp({token_hash:d.token_hash,type:'magiclink'})}catch(e){}}
+  if(!d.already)window.track&&track('purchase',{value:399});
+  if(d.email)$('dn2').textContent='رابط الحضور والوقت يوصلونك على '+d.email+' قبل البرنامج.';
+  $('page').style.display='none';$('done').style.display='block';scrollTo(0,0);return true}
+ $('er').textContent='وصلنا الدفع بس ما قدرنا نأكد الحجز تلقائي. '+WA+' ورقم العملية: '+id;location.hash='book';return false}
+payReturn().then(ok=>{if(!ok)fn({a:'cfg',product:'live'}).then(seats)});
+</script>
+</body>
+</html>
