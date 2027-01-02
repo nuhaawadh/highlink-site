@@ -357,17 +357,19 @@ const api={
   if(data&&data.bad_code){try{sessionStorage.removeItem('mcode')}catch(e){}toast('كود الخصم غير صالح أو مستخدم. السعر ٩٩ ريال')}
   if(!data||!data.ok){toast('الدفع الإلكتروني يفتح قريب. راسلنا واتساب على 0554627545');return false}
   await payLib();
+  let AP=false;try{AP=localStorage.getItem('ap')==='1'}catch(e){}
   let m=document.getElementById('paybox');if(m)m.remove();
   m=document.createElement('div');m.id='paybox';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
   m.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
   m.innerHTML='<div class="card" style="background:#fff;color:#111;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:20px;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:18px">اشتراك مونتفاي السنوي · '+(data.amount/100).toLocaleString('ar-SA')+' ريال'+(data.coupon?' (بعد الخصم)':'')+'</b><button type="button" id="payx" aria-label="إغلاق" style="font-size:22px;background:none;border:0;cursor:pointer">×</button></div><div class="mysr-form"></div><p style="font-size:12px;color:#666;margin-top:8px">الدفع عن طريق ميسّر. ضمان استرجاع كامل خلال ١٥ يوم.</p></div>';
   document.body.appendChild(m);m.querySelector('#payx').onclick=()=>m.remove();
   Moyasar.init({element:'#paybox .mysr-form',language:'ar',amount:data.amount,currency:'SAR',description:'اشتراك مونتفاي السنوي',
-   publishable_api_key:data.pk,callback_url:location.origin+'/?pay=1',methods:['creditcard'],supported_networks:['mada','visa','mastercard'],
+   publishable_api_key:data.pk,callback_url:location.origin+'/?pay=1',methods:AP?['creditcard','applepay']:['creditcard'],supported_networks:['mada','visa','mastercard'],...(AP?{apple_pay:{country:'SA',label:'Monetify',validate_merchant_url:'https://api.moyasar.com/v1/applepay/initiate'}}:{}),
    metadata:Object.assign(session?{platform:'monetify',user_id:session.user.id,email:session.user.email}:{platform:'monetify',guest:'1',email:GJ.email,name:(GJ.name||'').slice(0,80)},data.coupon?{coupon:data.coupon}:{})});
   return false}
 };
 function payLib(){if(window.Moyasar)return Promise.resolve();return new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.moyasar.com/mpf/1.15.0/moyasar.css';document.head.appendChild(l);const x=document.createElement('script');x.src='https://cdn.moyasar.com/mpf/1.15.0/moyasar.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+(function(){try{if(new URLSearchParams(location.search).get('ap')==='1')localStorage.setItem('ap','1')}catch(e){}})();
 (function(){try{const c=new URLSearchParams(location.search).get('code');if(c&&/^[A-Za-z0-9]{4,20}$/.test(c)){sessionStorage.setItem('mcode',c.toUpperCase());history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
 async function payReturn(){
  const q=new URLSearchParams(location.search);if(!q.get('pay')||!q.get('id'))return;
